@@ -57,4 +57,4 @@ def A_STAR_SEARCH(problem, heuristic=heuristic_function):
                 )
                 best[state] = childNode
 
-    return None
+    return None, expanded   # no solution, but still report what was expanded
