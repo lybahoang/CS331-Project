@@ -30,7 +30,7 @@ COLOR_BLOCKED = "#404040"      # dark gray
 DEFAULT_ROWS = 5
 DEFAULT_COLUMNS = 5
 ALGORITHMS = ["BFS", "DFS", "UCS", "Greedy", "A*"]
-MODES = [("Number", "number"), ("Robot start", "robot"),
+MODES = [("Cost", "number"), ("Robot start", "robot"),
          ("Pickup location", "pickup"), ("Blocked", "blocked"),
          ("Erase", "erase")]
 
@@ -122,11 +122,24 @@ class UserInterface:
         ttk.Label(bottom, textvariable=self.status, wraplength=480,
                   justify=tk.LEFT).pack(side=tk.LEFT, padx=10)
 
+        # results panel (filled by showResults)
+        res = ttk.LabelFrame(self.root, text="Results", padding=6)
+        res.pack(side=tk.TOP, fill=tk.BOTH, expand=True, padx=6, pady=(0, 6))
+        self.results_text = tk.Text(res, height=10, width=70, wrap="word",
+                                    state=tk.DISABLED, font=("Courier", 10))
+        scroll = ttk.Scrollbar(res, command=self.results_text.yview)
+        self.results_text.config(yscrollcommand=scroll.set)
+        scroll.pack(side=tk.RIGHT, fill=tk.Y)
+        self.results_text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+
+        
     # ----------------------------------------------------------- drawing --
     def _redraw(self):
         c = self.canvas
         c.delete("all")
-        c.config(width=self.column * CELL + 1, height=self.row * CELL + 1)
+        # +2: cells start at pixel 1 and end at column*CELL+1, so the last
+        # border line needs pixel column*CELL+1 to exist
+        c.config(width=self.column * CELL + 2, height=self.row * CELL + 2)
 
         for row in range(self.row):
             for col in range(self.column):
@@ -299,6 +312,7 @@ class UserInterface:
     def _after_edit(self):
         self._redraw()
         self._refresh_choices()
+        self.clearResults()
         self.status.set("Map changed - press Submit to confirm.")
 
     # ---------------------------------------------------- grid-level ops --
@@ -384,6 +398,7 @@ class UserInterface:
         print("Costs: ", self.map.costs)
         print("--- Selection:", self.selection)
     
+        self.clearResults()
         if self.on_submit is not None:
             self.on_submit(self.map, self.selection)
 
@@ -434,6 +449,58 @@ class UserInterface:
         """Removes all drawn paths (editing the map also clears them)."""
         self.canvas.delete("path")
 
+    # -- results display -----------------------------------------------------
+    COLOR_PATH = "red"
+
+    def showResults(self, result, draw_path=True):
+        """Shows the outcome of a search in the Results panel and
+        (optionally) draws the solution path on the map.
+
+        result : an object with these attributes
+                   algorithm : str               name of the algorithm
+                   cost      : int | None        total cost
+                   solution  : list[(row, col)]  cells from start to goal
+                               ((row, col) tuples or State objects)
+                   moves     : list[str]         "UP"/"DOWN"/"LEFT"/"RIGHT"
+                   expanded  : list[(row, col)]  cells in expansion order
+                   time_ms   : float             running time in milliseconds
+        An empty/None solution is reported as "No solution found"."""
+        solution = result.solution
+        expanded = result.expanded
+        moves = list(result.moves or [])
+        found = bool(solution)
+
+        self.clearPath()
+        t = self.results_text
+        t.config(state=tk.NORMAL)
+        t.delete("1.0", tk.END)
+        t.tag_configure("title", font=("Courier", 10, "bold"))
+
+        t.insert(tk.END, f"Algorithm  : {result.algorithm}\n", "title")
+        t.insert(tk.END, "Total cost : "
+                 + (str(result.cost) if found else "-") + " minutes\n")
+        t.insert(tk.END, f"Runtime       : {result.time_ms:.3f} ms\n")
+        if found:
+            t.insert(tk.END, f"Moves ({len(moves)}): "
+                     + ", ".join(str(m) for m in moves) + "\n")
+            t.insert(tk.END, f"Solution ({len(solution)} cells): "
+                     + " -> ".join(str(c) for c in solution) + "\n")
+        else:
+            t.insert(tk.END, "No solution found\n")
+        t.insert(tk.END, f"Expanded ({len(expanded)} cells): "
+                 + ", ".join(str(c) for c in expanded) + "\n")
+        t.config(state=tk.DISABLED)
+
+        if draw_path and found and len(solution) > 1:
+            self.showPath(solution[0], moves, color=self.COLOR_PATH)
+
+    def clearResults(self):
+        """Empties the Results panel and removes any drawn path."""
+        t = self.results_text
+        t.config(state=tk.NORMAL)
+        t.delete("1.0", tk.END)
+        t.config(state=tk.DISABLED)
+        self.clearPath()
         
     # --- public accessors --------------------------------------------------
     def getMap(self):
@@ -455,4 +522,4 @@ class UserInterface:
 
 if __name__ == "__main__":
     gridMap = UserInterface()
-    gridMap.run()                    # blocks until the window is closed     
+    gridMap.run()                    # blocks until the window is closed
