@@ -12,8 +12,8 @@ Requires only the Python standard library (tkinter).
 import math
 import tkinter as tk
 from tkinter import ttk, messagebox
-from Map import Map
-from Selection import Selection
+from include.Map import Map
+from include.Selection import Selection
 
 
 # --------------------------------------------------------------------------

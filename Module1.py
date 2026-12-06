@@ -1,7 +1,7 @@
 from UI import *
-from AStar import A_STAR_SEARCH
-from Problem import *
-from Result import *
+from algorithms.AStar import A_STAR_SEARCH
+from include.Problem import *
+from include.Result import *
 import time
 
 def handle_submit(map, selection):

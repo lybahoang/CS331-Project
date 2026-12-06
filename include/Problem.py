@@ -1,5 +1,5 @@
-from Map import *
-from State import *
+from include.Map import *
+from include.State import *
 LEFT = "LEFT"
 RIGHT = "RIGHT"
 UP = "UP"
