@@ -1,5 +1,5 @@
 from include.Node import Node
-from HelperFunction import *
+from algorithms.HelperFunction import *
 import heapq
 
 # Heuristic function: h(n)
