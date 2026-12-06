@@ -4,43 +4,68 @@ from include.Problem import *
 from include.Result import *
 import time
 
-def handle_submit(map, selection):
-    """ Creates the corresponding Problem instance and performs the chosen search"""
+# Algorithms
+ALGORITHMS = {
+    "A*" : A_STAR_SEARCH,
+}
+
+
+def runSearch(algorithmName, search, map, selection):
+    """Runs one algorithm and packs the outcome into a Result object."""
+    # Create the problem
     initialState = State(selection.robotPosition[0], selection.robotPosition[1])
     goalState = State(selection.goalPosition[0], selection.goalPosition[1])
     problem = Problem(map, initialState, goalState)
 
-    algorithms = {"A*": A_STAR_SEARCH}          # add the others as you write them
-    algorithmName = selection.algorithm
+    # Perform the search
+    t0 = time.perf_counter()
+    outcome = search(problem)
+    time_ms = (time.perf_counter() - t0) * 1000.0
 
-    if algorithmName in algorithms:
-        solution = []
-        moves = []
+    node, expanded = outcome
+    expanded = [(s.row, s.col) for s in expanded]
 
-        # Records the runtime of the algorithm
-        startTime = time.perf_counter()
-        node, expanded = algorithms[algorithmName](problem)
-        endTime = time.perf_counter()
-        elaspedTimeMS = (endTime - startTime) * 1000
+    if node is None:                          # no solution
+        return Result(algorithmName, None, [], [], expanded, time_ms)
 
-        # Get the total cost, path, moves, and expanded state.
-        totalCost = node.pathCost if node is not None else -math.inf
-        while node is not None:
-            solution.append(node.currentState)
-            if node.action is not None: moves.append(node.action)
-            node = node.parent
-        solution.reverse()
-        moves.reverse()
+    # Walk back from the goal node to the start to recover path and moves
+    solution, moves = [], []
+    totalCost = node.pathCost
+    while node is not None:
+        solution.append((node.currentState.row, node.currentState.col))
+        if node.action is not None:
+            moves.append(node.action)
+        node = node.parent
+    solution.reverse()
+    moves.reverse()
 
-        UI.showPath(selection.robotPosition, moves)
-        UI.showResults(
-            Result(algorithmName,
-                   totalCost,
-                   [(s.row, s.col) for s in solution],
-                   moves,
-                   [(s.row, s.col) for s in expanded],
-                   elaspedTimeMS)
-        )
+    return Result(algorithmName, totalCost, solution, moves, expanded, time_ms)
 
-UI = UserInterface(on_submit=handle_submit)
-UI.run()                    # blocks until the window is closed
+
+
+def createUI():
+    """ 
+        Create the User Interface and pass it a function to handle when
+        user clicks on the Submit button
+    """
+    ui = None
+
+    def on_submit(map, selection):
+        algorithmName = selection.algorithm
+        if algorithmName not in ALGORITHMS:
+            messagebox.showinfo("Not available",
+                                f"{algorithmName} has not been implemented yet.")
+            return
+        result = runSearch(algorithmName, ALGORITHMS[algorithmName], map, selection)
+        ui.showResults(result)          # draws the path + fills Results panel
+
+    ui = UserInterface(on_submit=on_submit)
+    return ui
+
+
+def main():
+    createUI().run()
+
+
+if __name__ == '__main__':
+    main()
