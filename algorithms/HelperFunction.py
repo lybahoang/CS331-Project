@@ -1,3 +1,5 @@
+from include.Node import *
+
 def expand(problem, node):
     """ Expanding a node and returning its children node"""
     childNode = []
