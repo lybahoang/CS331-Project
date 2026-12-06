@@ -36,9 +36,9 @@ MODES = [("Cost", "number"), ("Robot start", "robot"),
 
 
 class UserInterface:
-    def __init__(self, row=DEFAULT_ROWS, column=DEFAULT_COLUMNS, on_submit=None):   # number of rows / columns
+    def __init__(self, row=DEFAULT_ROWS, column=DEFAULT_COLUMNS, on_submit1=None):   # number of rows / columns
         self.row, self.column = row, column
-        self.on_submit = on_submit
+        self.on_submit1 = on_submit1
 
         # cell contents (a cell holds at most one of these)
         self.numbers = {}      # (row, col) -> int
@@ -399,8 +399,8 @@ class UserInterface:
         print("--- Selection:", self.selection)
     
         self.clearResults()
-        if self.on_submit is not None:
-            self.on_submit(self.map, self.selection)
+        if self.on_submit1 is not None:
+            self.on_submit1(self.map, self.selection)
 
 
         # -- path drawing ------------------------------------------------------
@@ -476,10 +476,12 @@ class UserInterface:
         t.delete("1.0", tk.END)
         t.tag_configure("title", font=("Courier", 10, "bold"))
 
-        t.insert(tk.END, f"Algorithm  : {result.algorithm}\n", "title")
-        t.insert(tk.END, "Total cost : "
-                 + (str(result.cost) if found else "-") + " minutes\n")
-        t.insert(tk.END, f"Runtime   : {result.time_ms:.3f} ms\n")
+        t.insert(tk.END, f"Algorithm: {result.algorithm}\n", "title")
+        t.insert(tk.END, "One-way cost: "
+                         + (str(result.cost) if found else "-") + " minutes\n")
+        t.insert(tk.END, "Roundtrip cost: "
+                 + (str(result.cost * 2) if found else "-") + " minutes\n")
+        t.insert(tk.END, f"Runtime: {result.time_ms:.3f} ms\n")
         if found:
             t.insert(tk.END, f"Moves ({len(moves)}): "
                      + ", ".join(str(m) for m in moves) + "\n")

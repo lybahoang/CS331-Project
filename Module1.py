@@ -50,7 +50,7 @@ def createUI():
     """
     ui = None
 
-    def on_submit(map, selection):
+    def on_submit1(map, selection):
         algorithmName = selection.algorithm
         if algorithmName not in ALGORITHMS:
             messagebox.showinfo("Not available",
@@ -59,7 +59,7 @@ def createUI():
         result = runSearch(algorithmName, ALGORITHMS[algorithmName], map, selection)
         ui.showResults(result)          # draws the path + fills Results panel
 
-    ui = UserInterface(on_submit=on_submit)
+    ui = UserInterface(on_submit1=on_submit1)
     return ui
 
 
