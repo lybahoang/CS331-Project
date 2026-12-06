@@ -51,7 +51,7 @@ class UserInterface:
         self.selection = None  # (algorithm, robot number, goal letter)
 
         self.root = tk.Tk()
-        self.root.title("Interactive Grid Map")
+        self.root.title("Module 1: Robot Path Planning")
         self._build_ui()
         self._redraw()
         self._refresh_choices()
