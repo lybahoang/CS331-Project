@@ -12,7 +12,7 @@ def heuristic_function(problem, currentState, goalState):
 
 
 # A Star search
-def A_STAR_SEARCH(problem, heuristic=heuristic_function, details=True):
+def A_STAR_SEARCH(problem, heuristic=heuristic_function, details=False):
     node = Node(problem.initial)
 
     # A priority queue to store nodes
@@ -38,9 +38,7 @@ def A_STAR_SEARCH(problem, heuristic=heuristic_function, details=True):
             print(f"Choose: {node.currentState}, generating")
 
         # Check if the node is the goal
-        if problem.isGoal(node.currentState): 
-            print("DONE")
-            return node, expanded
+        if problem.isGoal(node.currentState): return node, expanded
 
         # Expanding the node
         for childNode in expand(problem, node):
