@@ -572,29 +572,29 @@ class UserInterface:
                                    "Place at least one pickup location.")
             return
 
-        robot_items = sorted(self.robots.items(), key=lambda kv: kv[1])
-        pickup_items = sorted(self.pickups.items(), key=lambda kv: kv[1])
+        # UI stores (row, col) -> number / letter; the Map wants the reverse:
+        # robotNumber -> (row, col) and pickupTask -> (row, col)
+        robot_positions = {n: pos for pos, n in sorted(self.robots.items(),
+                                                       key=lambda kv: kv[1])}
+        pickup_positions = {l: pos for pos, l in sorted(self.pickups.items(),
+                                                        key=lambda kv: kv[1])}
 
         # Create a Map object for the map inputted by the user
         self.map = Map(
             rows=self.row,      
             columns=self.column,
             blockedCells=sorted(self.blocked),
-            robotPositions=[p for p, _ in robot_items],
-            pickupLocations=[p for p, _ in pickup_items],
+            robotPositions=robot_positions,
+            pickupPositions=pickup_positions,
             cellCosts=dict(self.numbers),
         )
 
         robot_num = int(self.robot_var.get().split()[-1])
         goal_letter = self.goal_var.get()
         self.selection = Selection(
-            self.algo_var.get(),   # which algorithm
+            self.algo_var.get(),    # which algorithm
             robot_num,     # which robot
-            goal_letter,    # which goal
-            self.map.robotPositions[
-                [n for _, n in robot_items].index(robot_num)],  # robot position
-            self.map.pickupLocations[
-                [l for _, l in pickup_items].index(goal_letter)]    # goal position
+            goal_letter    # which goal
         )
 
         self.status.set(
@@ -606,9 +606,9 @@ class UserInterface:
             f"Robot {robot_num}, Goal {goal_letter}.")
         print("--- Map")
         print("Size:", self.map.size())
-        print("Robots:", self.map.getRobotPositions())
-        print("Goals:", self.map.getGoals())
-        print("Blocked:", self.map.getBlockedCells())
+        print("Robots:", self.map.robotPositions)
+        print("Goals:", self.map.pickupPositions)
+        print("Blocked:", self.map.blockedCells)
         print("Costs: ", self.map.costs)
         print("--- Selection:", self.selection)
     
