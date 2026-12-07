@@ -21,7 +21,19 @@ from include.Selection import Selection
 # --------------------------------------------------------------------------
 SUBSCRIPTS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 
-CELL = 50                      # pixel size of one square
+CELL = 50                      # largest pixel size of one square (small maps)
+MIN_CELL = 18                  # smallest pixel size (keeps 50x50 readable)
+FIT_PIXELS = 600               # cells shrink so a map is about this many px wide
+MAX_ROWS = 50
+MAX_COLUMNS = 50
+HDR_W = 32                     # width of the row-number strip (px)
+HDR_H = 22                     # height of the column-number strip (px)
+COLOR_HDR_BG = "#e6e6e6"
+COLOR_HDR_FG = "#333333"
+COLOR_HOVER = "#ffd8a8"        # light orange: cell / index under the mouse
+COLOR_HOVER_BORDER = "#ff9f1c"
+VIEW_MAX_W = 760               # visible map area; bigger maps scroll
+VIEW_MAX_H = 340
 COLOR_BG = "white"
 COLOR_GRID = "black"
 COLOR_ROBOT = "blue"
@@ -50,6 +62,12 @@ class UserInterface:
         self.map = None        # the Map object created on Submit
         self.selection = None  # (algorithm, robot number, goal letter)
 
+        self.cell = self._compute_cell()   # current square size in pixels
+        self._full_size = (0, 0)           # map size in pixels
+        self._region = None                # current canvas scroll region
+        self._cell_rects = {}              # (row, col) -> (rect id, fill)
+        self._hover = None                 # (row, col) under the mouse
+
         self.root = tk.Tk()
         self.root.title("Module 1: Robot Path Planning")
         self._build_ui()
@@ -64,11 +82,11 @@ class UserInterface:
         # grid size
         ttk.Label(top, text="Rows:").grid(row=0, column=0, sticky="e")
         self.row_var = tk.StringVar(value=str(self.row))
-        ttk.Spinbox(top, from_=1, to=40, width=4,
+        ttk.Spinbox(top, from_=1, to=MAX_ROWS, width=4,
                     textvariable=self.row_var).grid(row=0, column=1, padx=2)
         ttk.Label(top, text="Columns:").grid(row=0, column=2, sticky="e")
         self.column_var = tk.StringVar(value=str(self.column))
-        ttk.Spinbox(top, from_=1, to=40, width=4,
+        ttk.Spinbox(top, from_=1, to=MAX_COLUMNS, width=4,
                     textvariable=self.column_var).grid(row=0, column=3, padx=2)
         ttk.Button(top, text="Resize", command=self._resize).grid(
             row=0, column=4, padx=6)
@@ -85,16 +103,58 @@ class UserInterface:
                             variable=self.mode).pack(side=tk.LEFT, padx=4)
 
         # canvas
-        self.canvas = tk.Canvas(self.root, bg=COLOR_BG, highlightthickness=0)
-        self.canvas.pack(side=tk.TOP, padx=6, pady=6)
+        # canvas inside a frame with scrollbars, so big maps can be panned
+        canvas_frame = ttk.Frame(self.root)
+        canvas_frame.rowconfigure(0, weight=1)
+        canvas_frame.columnconfigure(0, weight=1)
+
+        # layout:   corner | column numbers
+        #           row nums | map canvas | vertical scrollbar
+        #                    | horizontal scrollbar
+        canvas_frame.rowconfigure(1, weight=1)
+        canvas_frame.columnconfigure(1, weight=1)
+        canvas_frame.rowconfigure(0, weight=0)
+        canvas_frame.columnconfigure(0, weight=0)
+
+        self.canvas = tk.Canvas(canvas_frame, bg=COLOR_BG,
+                                highlightthickness=0)
+        self.col_header = tk.Canvas(canvas_frame, bg=COLOR_HDR_BG, width=1,
+                                    height=HDR_H, highlightthickness=0)
+        self.row_header = tk.Canvas(canvas_frame, bg=COLOR_HDR_BG,
+                                    width=HDR_W, height=1,
+                                    highlightthickness=0)
+        corner = tk.Frame(canvas_frame, bg=COLOR_HDR_BG, width=HDR_W,
+                          height=HDR_H)
+        self.vbar = ttk.Scrollbar(canvas_frame, orient=tk.VERTICAL,
+                                  command=self.canvas.yview)
+        self.hbar = ttk.Scrollbar(canvas_frame, orient=tk.HORIZONTAL,
+                                  command=self.canvas.xview)
+        # the index strips follow the map whenever it scrolls
+        self.canvas.configure(xscrollcommand=self._on_xscroll,
+                              yscrollcommand=self._on_yscroll)
+        corner.grid(row=0, column=0)
+        self.col_header.grid(row=0, column=1, sticky="ew")
+        self.row_header.grid(row=1, column=0, sticky="ns")
+        self.canvas.grid(row=1, column=1, sticky="nsew")
+        self.vbar.grid(row=1, column=2, sticky="ns")
+        self.hbar.grid(row=2, column=1, sticky="ew")
+
+        self.canvas.bind("<Configure>", self._update_scrollregion)  # re-centre
+        self.canvas.bind("<Motion>", self._on_motion)               # highlight
+        self.canvas.bind("<Leave>", lambda e: self._set_hover(None))
         self.canvas.bind("<Button-1>", self._on_click)
         # right click (and middle click on macOS) erases a cell
         for seq in ("<Button-2>", "<Button-3>"):
             self.canvas.bind(seq, self._on_erase_click)
 
+        # mouse-wheel scrolling: wheel = vertical, Shift+wheel = horizontal
+        for w in (self.canvas, self.col_header, self.row_header):
+            w.bind("<MouseWheel>", self._on_mousewheel)              # Win/macOS
+            w.bind("<Button-4>", self._on_mousewheel)                # Linux up
+            w.bind("<Button-5>", self._on_mousewheel)                # Linux down
+
         # selections (toggle lists)
         sel = ttk.LabelFrame(self.root, text="Search settings", padding=6)
-        sel.pack(side=tk.TOP, fill=tk.X, padx=6)
 
         ttk.Label(sel, text="Algorithm:").grid(row=0, column=0, sticky="e")
         self.algo_var = tk.StringVar(value=ALGORITHMS[0])
@@ -113,38 +173,130 @@ class UserInterface:
                                      state="readonly", width=9)
         self.goal_box.grid(row=0, column=5, padx=4)
 
+        # Submit sits on the same line as the search settings
+        ttk.Button(sel, text="Submit", command=self._submit).grid(
+            row=0, column=6, padx=(14, 2))
+
         # submit + status
         bottom = ttk.Frame(self.root, padding=6)
-        bottom.pack(side=tk.TOP, fill=tk.X)
-        ttk.Button(bottom, text="Submit", command=self._submit).pack(
-            side=tk.LEFT)
         self.status = tk.StringVar(value="Map not submitted yet.")
         ttk.Label(bottom, textvariable=self.status, wraplength=480,
-                  justify=tk.LEFT).pack(side=tk.LEFT, padx=10)
+                  justify=tk.LEFT).pack(side=tk.LEFT, padx=4)
 
         # results panel (filled by showResults)
         res = ttk.LabelFrame(self.root, text="Results", padding=6)
-        res.pack(side=tk.TOP, fill=tk.BOTH, expand=True, padx=6, pady=(0, 6))
-        self.results_text = tk.Text(res, height=10, width=70, wrap="word",
+        self.results_text = tk.Text(res, height=8, width=70, wrap="word",
                                     state=tk.DISABLED, font=("Courier", 10))
         scroll = ttk.Scrollbar(res, command=self.results_text.yview)
         self.results_text.config(yscrollcommand=scroll.set)
         scroll.pack(side=tk.RIGHT, fill=tk.Y)
         self.results_text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
 
+        # Packing order matters: Tk gives space to widgets in the order they
+        # are packed, and clips the LAST ones when the window is too small.
+        # So the Results panel, Submit row and settings are packed first
+        # (from the bottom up) and the map takes whatever space is left;
+        # a big map can then never push the Results panel off the window.
+        res.pack(side=tk.BOTTOM, fill=tk.BOTH, padx=6, pady=(0, 6))
+        bottom.pack(side=tk.BOTTOM, fill=tk.X)
+        sel.pack(side=tk.BOTTOM, fill=tk.X, padx=6)
+        canvas_frame.pack(side=tk.TOP, fill=tk.BOTH, expand=True,
+                          padx=6, pady=6)
+
         
     # ----------------------------------------------------------- drawing --
+    def _compute_cell(self):
+        """Square size in pixels: big for small maps, smaller as the map
+        grows (never below MIN_CELL, never above CELL)."""
+        biggest = max(self.row, self.column)
+        return max(MIN_CELL, min(CELL, FIT_PIXELS // biggest))
+
+    def _font(self, base_size, minimum, weight="bold"):
+        """Helvetica font whose size follows the current cell size."""
+        size = max(minimum, int(base_size * self.cell / CELL))
+        return ("Helvetica", size, weight)
+
+    def _on_xscroll(self, first, last):
+        self.hbar.set(first, last)
+        self.col_header.xview_moveto(first)
+        self._refresh_hover_from_pointer()
+
+    def _on_yscroll(self, first, last):
+        self.vbar.set(first, last)
+        self.row_header.yview_moveto(first)
+        self._refresh_hover_from_pointer()
+
+    def _draw_headers(self):
+        """Row / column index strips. They live in their own canvases, so
+        they stay visible while the map is scrolled."""
+        cell = self.cell
+        font = self._font(10, 7, "normal")
+        self.col_header.delete("all")
+        self.row_header.delete("all")
+        self.col_header.config(xscrollincrement=cell)
+        self.row_header.config(yscrollincrement=cell)
+        for col in range(self.column):
+            self.col_header.create_text(col * cell + 1 + cell / 2, HDR_H / 2,
+                                        text=str(col), font=font,
+                                        fill=COLOR_HDR_FG)
+        for row in range(self.row):
+            self.row_header.create_text(HDR_W / 2, row * cell + 1 + cell / 2,
+                                        text=str(row), font=font,
+                                        fill=COLOR_HDR_FG)
+
+    def _update_scrollregion(self, event=None):
+        """Centres the map: when the map is smaller than the visible area,
+        the scroll region is padded equally on both sides, so the map sits
+        in the middle. When it is bigger, the region is exactly the map."""
+        full_w, full_h = self._full_size
+        view_w = event.width if event else self.canvas.winfo_width()
+        view_h = event.height if event else self.canvas.winfo_height()
+        pad_x = max(0, (view_w - full_w) // 2)
+        pad_y = max(0, (view_h - full_h) // 2)
+        region = (-pad_x, -pad_y, full_w + pad_x, full_h + pad_y)
+        if region != self._region:
+            self._region = region
+            self.canvas.config(scrollregion=region)
+            # the strips share the map's range along their long side
+            self.col_header.config(scrollregion=(region[0], 0, region[2],
+                                                 HDR_H))
+            self.row_header.config(scrollregion=(0, region[1], HDR_W,
+                                                 region[3]))
+            if pad_x:
+                self.canvas.xview_moveto(0)
+            if pad_y:
+                self.canvas.yview_moveto(0)
+
+    def _on_mousewheel(self, event):
+        # Linux sends Button-4/5; Windows/macOS send <MouseWheel> with delta
+        step = -1 if (event.num == 4 or getattr(event, "delta", 0) > 0) else 1
+        if event.state & 0x1:                      # Shift held -> sideways
+            self.canvas.xview_scroll(step, "units")
+        else:
+            self.canvas.yview_scroll(step, "units")
+
     def _redraw(self):
         c = self.canvas
         c.delete("all")
-        # +2: cells start at pixel 1 and end at column*CELL+1, so the last
-        # border line needs pixel column*CELL+1 to exist
-        c.config(width=self.column * CELL + 2, height=self.row * CELL + 2)
+        self._cell_rects = {}
+        self._hover = None
+        cell = self.cell = self._compute_cell()
+        s = cell / CELL                              # scale factor for details
+
+        # +2: cells start at pixel 1 and end at column*cell+1, so the last
+        # border line needs pixel column*cell+1 to exist
+        full_w, full_h = self.column * cell + 2, self.row * cell + 2
+        # visible area is capped; anything bigger is reached with the scrollbars
+        self._full_size = (full_w, full_h)
+        c.config(width=min(full_w, VIEW_MAX_W), height=min(full_h, VIEW_MAX_H),
+                 xscrollincrement=cell, yscrollincrement=cell)
+        self._draw_headers()
+        self._update_scrollregion()
 
         for row in range(self.row):
             for col in range(self.column):
-                x0, y0 = col * CELL + 1, row * CELL + 1   # pixel position
-                x1, y1 = x0 + CELL, y0 + CELL
+                x0, y0 = col * cell + 1, row * cell + 1   # pixel position
+                x1, y1 = x0 + cell, y0 + cell
                 pos = (row, col)
                 fill = COLOR_BG
                 if pos in self.blocked:
@@ -153,27 +305,80 @@ class UserInterface:
                     fill = COLOR_ROBOT
                 elif pos in self.pickups:
                     fill = COLOR_PICKUP
-                c.create_rectangle(x0, y0, x1, y1, fill=fill,
-                                   outline=COLOR_GRID)
+                rect = c.create_rectangle(x0, y0, x1, y1, fill=fill,
+                                          outline=COLOR_GRID)
+                self._cell_rects[pos] = (rect, fill)
 
                 cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
                 if pos in self.robots:
                     # 'S' with the robot number as a subscript
-                    c.create_text(cx - 4, cy - 2, text="S", fill="white",
-                                  font=("Helvetica", 18, "bold"))
-                    c.create_text(cx + 9, cy + 8,
+                    c.create_text(cx - 4 * s, cy - 2 * s, text="S",
+                                  fill="white", font=self._font(18, 8))
+                    c.create_text(cx + 9 * s, cy + 8 * s,
                                   text=str(self.robots[pos]), fill="white",
-                                  font=("Helvetica", 10, "bold"))
+                                  font=self._font(10, 6))
                 elif pos in self.pickups:
                     c.create_text(cx, cy, text=self.pickups[pos],
-                                  fill="white",
-                                  font=("Helvetica", 18, "bold"))
+                                  fill="white", font=self._font(18, 8))
                 elif pos in self.numbers:
                     # small, in the top-left corner, so a path line drawn
                     # through the cell centre never covers the number
-                    c.create_text(x0 + 4, y0 + 3, anchor="nw",
-                                text=str(self.numbers[pos]), fill="black",
-                                font=("Helvetica", 12, "bold"))
+                    c.create_text(x0 + 4 * s, y0 + 3 * s, anchor="nw",
+                                  text=str(self.numbers[pos]), fill="black",
+                                  font=self._font(12, 6))
+
+        self._refresh_hover_from_pointer()      # keep highlight after edits
+
+    # --------------------------------------------------------- hover ------
+    def _on_motion(self, event):
+        pos = self._cell_at(event)
+        if pos != self._hover:
+            self._set_hover(pos)
+
+    def _refresh_hover_from_pointer(self):
+        """Highlights the cell currently under the mouse pointer (also used
+        after scrolling or redrawing, when the mouse itself did not move)."""
+        c = self.canvas
+        x = c.winfo_pointerx() - c.winfo_rootx()
+        y = c.winfo_pointery() - c.winfo_rooty()
+        pos = None
+        if 0 <= x < c.winfo_width() and 0 <= y < c.winfo_height():
+            pos = self._cell_at_xy(x, y)
+        if pos != self._hover:
+            self._set_hover(pos)
+
+    def _set_hover(self, pos):
+        """Light-orange highlight on the cell under the mouse and on its row
+        and column numbers. pos = (row, col) or None to remove it."""
+        c = self.canvas
+        for w in (c, self.col_header, self.row_header):
+            w.delete("hover")
+        if self._hover in self._cell_rects:          # restore the old fill
+            rect, fill = self._cell_rects[self._hover]
+            c.itemconfig(rect, fill=fill)
+        if pos not in self._cell_rects:
+            self._hover = None
+            return
+        self._hover = pos
+
+        row, col = pos
+        cell = self.cell
+        x0, y0 = col * cell + 1, row * cell + 1
+        rect, fill = self._cell_rects[pos]
+        if fill == COLOR_BG:        # empty / numbered cell: tint it; blocked,
+            c.itemconfig(rect, fill=COLOR_HOVER)   # robot, pickup keep colour
+        c.create_rectangle(x0, y0, x0 + cell, y0 + cell, fill="",
+                           outline=COLOR_HOVER_BORDER, width=2, tags="hover")
+        c.tag_raise("path")
+
+        self.col_header.create_rectangle(
+            x0, 0, x0 + cell, HDR_H, fill=COLOR_HOVER,
+            outline=COLOR_HOVER_BORDER, tags="hover")
+        self.row_header.create_rectangle(
+            0, y0, HDR_W, y0 + cell, fill=COLOR_HOVER,
+            outline=COLOR_HOVER_BORDER, tags="hover")
+        self.col_header.tag_lower("hover")           # keep the numbers visible
+        self.row_header.tag_lower("hover")
 
     def _refresh_choices(self):
         """Update the robot / goal toggle lists after the grid changes."""
@@ -190,7 +395,12 @@ class UserInterface:
 
     # ------------------------------------------------------ cell editing --
     def _cell_at(self, event):
-        col, row = (event.x - 1) // CELL, (event.y - 1) // CELL
+        return self._cell_at_xy(event.x, event.y)
+
+    def _cell_at_xy(self, wx, wy):
+        # canvasx/canvasy convert window pixels to canvas pixels (scrolling)
+        x, y = self.canvas.canvasx(wx), self.canvas.canvasy(wy)
+        col, row = int((x - 1) // self.cell), int((y - 1) // self.cell)
         if 0 <= row < self.row and 0 <= col < self.column:
             return (row, col)
         return None
@@ -207,13 +417,15 @@ class UserInterface:
         row, col = pos
         var = tk.StringVar(value=str(self.numbers.get(pos, "")))
         e = tk.Entry(self.canvas, textvariable=var, justify="center",
-                     font=("Helvetica", 14), bd=0, relief="flat",
+                     font=self._font(14, 9, "normal"), bd=0, relief="flat",
                      highlightthickness=2, highlightcolor="orange",
                      highlightbackground="orange")
         self._entry = (e, pos, var)
-        self.canvas.create_window(col * CELL + 2, row * CELL + 2, window=e,
-                                  anchor="nw", width=CELL - 2,
-                                  height=CELL - 2)
+        # on tiny cells the box is a bit larger than the cell so it stays usable
+        self.canvas.create_window(col * self.cell + 2, row * self.cell + 2,
+                                  window=e, anchor="nw",
+                                  width=max(self.cell - 2, 36),
+                                  height=max(self.cell - 2, 24))
         e.focus_set()
         e.select_range(0, "end")
         e.bind("<Return>", lambda ev: self._finish_entry(strict=True))
@@ -321,11 +533,11 @@ class UserInterface:
         try:
             row = int(self.row_var.get())
             column = int(self.column_var.get())
-            if not (1 <= row <= 40 and 1 <= column <= 40):
+            if not (1 <= row <= MAX_ROWS and 1 <= column <= MAX_COLUMNS):
                 raise ValueError
         except ValueError:
             messagebox.showerror("Invalid size",
-                                 "Rows and columns must be integers 1-40.")
+                                 f"Rows must be integers 1-{MAX_ROWS} and columns 1-{MAX_COLUMNS}.")
             return
         self.row, self.column = row, column
 
@@ -337,6 +549,8 @@ class UserInterface:
         self.pickups = {p: v for p, v in self.pickups.items() if inside(p)}
         self.blocked = {p for p in self.blocked if inside(p)}
         self._after_edit()
+        self.canvas.xview_moveto(0)     # new size -> start from the top-left
+        self.canvas.yview_moveto(0)
 
     def _clear_all(self):
         self._finish_entry()
@@ -384,10 +598,10 @@ class UserInterface:
         )
 
         self.status.set(
-            f"Map stored: {self.row} rows x {self.column} columns, "
-            f"{len(self.map.robotPositions)} robot(s), "
-            f"{len(self.map.pickupLocations)} goal(s), "
-            f"{len(self.map.blockedCells)} blocked.  "
+            #f"Map stored: {self.row} rows x {self.column} columns, "
+            #f"{len(self.map.robotPositions)} robot(s), "
+            #f"{len(self.map.pickupLocations)} goal(s), "
+            #f"{len(self.map.blockedCells)} blocked.  "
             f"Selected: {self.selection.algorithm}, "
             f"Robot {robot_num}, Goal {goal_letter}.")
         print("--- Map")
@@ -436,12 +650,17 @@ class UserInterface:
         if len(cells) < 2:
             return cells
 
+        cell = self.cell
+        s = cell / CELL
         coords = []
         for row, col in cells:                       # cell centres in pixels
-            coords += [col * CELL + 1 + CELL / 2, row * CELL + 1 + CELL / 2]
-        self.canvas.create_line(*coords, fill=color, width=4, arrow=tk.LAST,
-                                arrowshape=(12, 14, 6), capstyle=tk.ROUND,
-                                joinstyle=tk.ROUND, tags="path")
+            coords += [col * cell + 1 + cell / 2, row * cell + 1 + cell / 2]
+        self.canvas.create_line(*coords, fill=color,
+                                width=max(2, round(4 * s)), arrow=tk.LAST,
+                                arrowshape=(max(6, 12 * s), max(7, 14 * s),
+                                            max(3, 6 * s)),
+                                capstyle=tk.ROUND, joinstyle=tk.ROUND,
+                                tags="path")
         self.root.update_idletasks()
         return cells
 
