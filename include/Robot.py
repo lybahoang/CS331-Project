@@ -1,5 +1,4 @@
 class Robot:
-    def __init__(self, name, depotLocation, reachableGoals):
+    def __init__(self, name, depotLocation):
         self.name = name
-        self.depotLocation = depotLocation
-        self.reachableGoals = reachableGoals
+        self.depotLocation = depotLocation # (row, col)
