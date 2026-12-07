@@ -13,18 +13,16 @@ def createUI():
             "A*"
         }
 
-        algorithmName = selection.algorithm
-        if algorithmName not in IMPLEMENTED_ALGORITHMS:
-            messagebox.showinfo("Not available",
-                                f"{algorithmName} has not been implemented yet.")
+        if selection.algorithm not in IMPLEMENTED_ALGORITHMS:
+            messagebox.showinfo(
+                "Not available",
+                f"{selection.algorithm} has not been implemented yet.")
             return
 
         # Run the algorithm on the map and the user's choice
         result = PathPlanner().runSearch(
-            algorithmName,  # algorithm name
-            map,            # map
-            selection.robotPosition,    # robot
-            selection.goalPosition      # goal
+            map,        # map
+            selection   # selection
         )
         ui.showResults(result)          # draws the path + fills Results panel
 
