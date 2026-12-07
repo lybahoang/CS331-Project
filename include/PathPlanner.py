@@ -1,5 +1,5 @@
 """ 
-    PathPlaner is responsible for computing paths from robot position(s)
+    PathPlanner is responsible for computing paths from robot position(s)
     to pickup location(s)
 """
 from include.Result import *
@@ -9,8 +9,8 @@ from include.State import *
 from algorithms.AStar import *
 from include.Robot import *
 
-class PathPlaner:
-    def runSearch(algorithmName, map, robotPosition, goalPosition):
+class PathPlanner:
+    def runSearch(self, algorithmName, map, robotPosition, goalPosition):
         """Runs one algorithm and packs the outcome into a Result object."""
         ALGORITHMS = {
             "A*" : A_STAR_SEARCH
