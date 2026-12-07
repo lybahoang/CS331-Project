@@ -22,7 +22,9 @@ def createUI():
         # Run the algorithm on the map and the user's choice
         result = PathPlanner().runSearch(
             map,        # map
-            selection   # selection
+            selection.algorithm,     # algorithm
+            selection.robotNumber,   # robot number
+            selection.goalLetter    # goal letter 
         )
         ui.showResults(result)          # draws the path + fills Results panel
 
