@@ -7,10 +7,6 @@
         assigned slot
 """
 class Task:
-    def __init__(self, name, pickupLocation, possibleSlots, possibleRobots, assignedSlot=None, assignedRobot=None):
+    def __init__(self, name, pickupLocation):
         self.name = name
-        self.pickupLocation = pickupLocation
-        self.possibleSlots = possibleSlots
-        self.possibleRobots = possibleRobots
-        self.assignedSlot = assignedSlot
-        self.assignedRobot = assignedRobot
+        self.pickupLocation = pickupLocation    # (row, col)
