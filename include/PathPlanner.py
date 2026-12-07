@@ -10,21 +10,21 @@ from algorithms.AStar import *
 from include.Robot import *
 
 class PathPlanner:
-    def runSearch(self, map, selection):
+    def runSearch(self, map, algorithmName, robotNumber, goalLetter):
         """Runs one algorithm and packs the outcome into a Result object."""
         ALGORITHMS = {
             "A*" : A_STAR_SEARCH
         }
 
         # Create the problem
-        robotRow, robotColumn = map.getRobotPosition(selection.robotNumber)   # Get row, col of robot
+        robotRow, robotColumn = map.getRobotPosition(robotNumber)   # Get row, col of robot
         initialState = State(robotRow, robotColumn)
-        goalRow, goalColumn = map.getGoalPosition(selection.goalLetter)       # Get row, col of goal
+        goalRow, goalColumn = map.getGoalPosition(goalLetter)       # Get row, col of goal
         goalState = State(goalRow, goalColumn)
         problem = Problem(map, initialState, goalState)
 
         # Perform the search
-        search = ALGORITHMS[selection.algorithm]
+        search = ALGORITHMS[algorithmName]
         t0 = time.perf_counter()
         outcome = search(problem)
         time_ms = (time.perf_counter() - t0) * 1000.0
@@ -33,7 +33,7 @@ class PathPlanner:
         expanded = [(s.row, s.col) for s in expanded]
 
         if node is None:                          # no solution
-            return Result(selection.algorithm, None, [], [], expanded, time_ms)
+            return Result(algorithmName, None, [], [], expanded, time_ms)
 
         # Walk back from the goal node to the start to recover path and moves
         solution, moves = [], []
@@ -47,9 +47,9 @@ class PathPlanner:
         moves.reverse()
 
         return Result(
-            selection.algorithm,
-            selection.robotNumber,
-            selection.goalLetter,
+            algorithmName,
+            robotNumber,
+            goalLetter,
             totalCost,
             solution,
             moves,
@@ -62,10 +62,9 @@ class PathPlanner:
             Compute for each robot, its paths to goals, and returns a list of
             Robot objects.
         """
-        robots = []
-        for _, robot in map.robotPositions:    # for each robot
-            reachableGoals = {}
-            for _, goal in map.pickupLocations:    # for each goal
+        results = []
+        for robotNumber, robotPosition in map.robotPositions:    # for each robot
+            for goalLetter, goalPosition in map.pickupPositions:    # for each goal
                 result = self.runSearch("A*", map, robot, goal) # perform A*
                 if result.cost is not None:
                     reachableGoals[goal] = result
