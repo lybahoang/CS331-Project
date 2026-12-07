@@ -10,8 +10,8 @@ class Map:
     rows : int                          number of rows    (first coordinate)
     columns  : int                      number of columns (second coordinate)
     blockedCells    : list[(row, column)]
-    robotPositions  : list[(row, column)]    index 0 = robot 1, index 1 = robot 2, ...
-    pickupLocations : list[(row, column)]    index 0 = goal 'A', index 1 = 'B', ...
+    robotPositions  : dict[robotNumber] -> (row, column)    e.g. {1: (0, 0), 2: (3, 2)}
+    pickupPositions : dict[pickupTask]  -> (row, column)    e.g. {'A': (4, 4), 'B': (1, 3)}
     costs : dict[(row, column)] -> cost      every non-blocked cell. Cells that hold
                                       a robot or a goal always have cost 1;
                                       blank cells default to 1; numbered
@@ -19,16 +19,16 @@ class Map:
     """
 
     def __init__(self, rows, columns, blockedCells, robotPositions,
-                 pickupLocations, cellCosts=None):
+                 pickupPositions, cellCosts=None):
         self.rows = rows
         self.columns = columns
         self.blockedCells = list(blockedCells)
-        self.robotPositions = list(robotPositions)
-        self.pickupLocations = list(pickupLocations)
+        self.robotPositions = dict(robotPositions)
+        self.pickupPositions = dict(pickupPositions)
 
         cellCosts = cellCosts or {}
         blocked = set(self.blockedCells)
-        special = set(self.robotPositions) | set(self.pickupLocations)
+        special = set(self.robotPositions.values()) | set(self.pickupPositions.values())
 
         self.costs = {}
         for row in range(rows):
@@ -41,17 +41,17 @@ class Map:
                     self.costs[(row, col)] = cellCosts.get((row, col), 1)
 
     # ---- member functions -------------------------------------------------
-    def getBlockedCells(self):
-        """Returns a list of blocked cells."""
-        return list(self.blockedCells)
+    def getRobotPosition(self, robot):
+        """Returns (row, column) of the robot in the map."""
+        if robot in self.robotPositions.keys():
+            return self.robotPositions[robot]
+        return None
 
-    def getRobotPositions(self):
-        """Returns a list of positions of the robots in the map."""
-        return list(self.robotPositions)
-
-    def getGoals(self):
-        """Returns a list of goals (pickup locations) in the map."""
-        return list(self.pickupLocations)
+    def getGoalPosition(self, goal):
+        """Returns (row, column) of the goal (pickup locations)."""
+        if goal in self.pickupPositions.keys():
+            return self.pickupPositions[goal]
+        return None
 
     def getCost(self, row, col):
         """Returns the cost at cell (row, col); math.inf for blocked or
@@ -75,4 +75,15 @@ class Map:
 
     def __repr__(self):
         return (f"Map(size={self.size()}, robots={self.robotPositions}, "
-                f"goals={self.pickupLocations}, blocked={self.blockedCells})")
+                f"goals={self.pickupPositions}, blocked={self.blockedCells})")
+
+    def getRobotName(self, row, col):
+        for robotNumber, (robotRow, robotCol) in self.robotPositions.items():
+            if (row, col) == (robotRow, robotCol): return robotNumber
+        return None
+
+    def getGoalName(self, row, col):
+        for taskName, (taskRow, taskCol) in self.pickupPositions.items():
+            if (row, col) == (taskRow, taskCol):
+                return taskName
+        return None
