@@ -604,13 +604,13 @@ class UserInterface:
             #f"{len(self.map.blockedCells)} blocked.  "
             f"Selected: {self.selection.algorithm}, "
             f"Robot {robot_num}, Goal {goal_letter}.")
-        print("--- Map")
-        print("Size:", self.map.size())
-        print("Robots:", self.map.robotPositions)
-        print("Goals:", self.map.pickupPositions)
-        print("Blocked:", self.map.blockedCells)
-        print("Costs: ", self.map.costs)
-        print("--- Selection:", self.selection)
+        # print("--- Map")
+        # print("Size:", self.map.size())
+        # print("Robots:", self.map.robotPositions)
+        # print("Goals:", self.map.pickupPositions)
+        # print("Blocked:", self.map.blockedCells)
+        # print("Costs: ", self.map.costs)
+        # print("--- Selection:", self.selection)
     
         self.clearResults()
         if self.on_submit1 is not None:
