@@ -62,14 +62,12 @@ class PathPlanner:
             Compute for each robot, its paths to goals, and returns a list of
             Robot objects.
         """
-        results = []
-        for robotNumber, robotPosition in map.robotPositions:    # for each robot
-            for goalLetter, goalPosition in map.pickupPositions:    # for each goal
-                result = self.runSearch("A*", map, robot, goal) # perform A*
-                if result.cost is not None:
-                    reachableGoals[goal] = result
-            robots.append(
-                Robot(map.getRobotName(robot[0], robot[1]), reachableGoals)
-            )
+        results = {}
 
-        return robots
+        for robotNumber in map.robotPositions.keys():       # for each robot
+            for goalLetter in map.pickupPositions.keys():    # for each goal
+                result = self.runSearch(map, "A*", robotNumber, goalLetter) # perform A*
+                if result.cost is not None:
+                    results[(robotNumber, goalLetter)] = result.cost
+
+        return results
