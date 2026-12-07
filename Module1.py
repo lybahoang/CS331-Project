@@ -20,7 +20,7 @@ def createUI():
             return
 
         # Run the algorithm on the map and the user's choice
-        result = PathPlaner().runSearch(
+        result = PathPlanner().runSearch(
             algorithmName,  # algorithm name
             map,            # map
             selection.robotPosition,    # robot
