@@ -12,7 +12,7 @@ def heuristic_function(problem, currentState, goalState):
 
 
 # A Star search
-def A_STAR_SEARCH(problem, heuristic=heuristic_function):
+def A_STAR_SEARCH(problem, heuristic=heuristic_function, details=True):
     node = Node(problem.initial)
 
     # A priority queue to store nodes
@@ -24,17 +24,33 @@ def A_STAR_SEARCH(problem, heuristic=heuristic_function):
     # A list to store state that has been expanded or visited by the algorithm
     expanded = []
 
+    if details:
+        for fn, node in list(frontier):
+            print("--- frontier: ", end='')
+            print(f"({node.currentState.row}, {node.currentState.col}) - {fn}", end="   ")
+        print()
+
     while len(frontier) > 0:
         _, node = heapq.heappop(frontier)
         expanded.append(node.currentState)
 
+        if details:
+            print(f"Choose: {node.currentState}, generating")
+
         # Check if the node is the goal
-        if problem.isGoal(node.currentState): return node, expanded
+        if problem.isGoal(node.currentState): 
+            print("DONE")
+            return node, expanded
 
         # Expanding the node
         for childNode in expand(problem, node):
-
             state = childNode.currentState
+            if details:
+                print(
+                    f"   * {childNode.action} - {state}: "
+                    f"f(n) = g(n) + h(n) = {childNode.pathCost} + {heuristic(problem, state, problem.goal)} = "
+                    f"{childNode.pathCost + heuristic(problem, state, problem.goal)}")
+                
             if state not in best or childNode.pathCost < best[state].pathCost:
                 heapq.heappush(
                     frontier,
@@ -42,4 +58,9 @@ def A_STAR_SEARCH(problem, heuristic=heuristic_function):
                 )
                 best[state] = childNode
 
+        if details:
+            print("\n--- frontier: ", end='')
+            for fn, node in list(frontier):
+                print(f"({node.currentState.row}, {node.currentState.col}) - {fn}", end="   ")
+            print()
     return None, expanded   # no solution, but still report what was expanded
