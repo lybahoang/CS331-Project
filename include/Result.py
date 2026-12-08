@@ -1,8 +1,10 @@
+from include2.Type import *
+
 class Result:
     """Outcome of one search algorithm, as displayed by UserInterface.showResults().
 
     algorithm : str                 e.g. "A*"
-    cost      : int | None          total cost of the solution 
+    oneWaycost  : int | None        oneway cost to the solution 
     robotNumber :                   the robot number performing the task
     goalLetter  :                   the pickup task name
     solution  : list[(row, col)]    cells from start to goal ([] if none)
@@ -11,18 +13,26 @@ class Result:
     time_ms   : float               running time in milliseconds
     """
 
-    def __init__(self, algorithm, whichRobot, whichGoal, cost, solution, moves, expanded, time_ms):
+    def __init__(self,
+                 algorithm  : str,
+                 whichRobot : RobotNumber,
+                 whichGoal  : TaskName,
+                 onewayCost : float,
+                 solution   : list[tuple[int, int]],
+                 moves      : list[str],
+                 expanded   : list[tuple[int, int]],
+                 time_ms    : float):
         self.algorithm = algorithm
         self.robotNumber = whichRobot
         self.goalLetter = whichGoal
-        self.cost = cost
+        self.onewayCost = onewayCost
         self.solution = solution
         self.moves = moves
         self.expanded = expanded
         self.time_ms = time_ms
 
     def __repr__(self):
-        return (f"Result({self.algorithm}, cost={self.cost}, "
+        return (f"Result({self.algorithm}, cost={self.onewayCost}, "
                 f"Robot {self.robotNumber}, pickup location: {self.pickupLetter}"
                 f"moves={len(self.moves)}, expanded={len(self.expanded)}, "
                 f"time={self.time_ms:.3f} ms)")
