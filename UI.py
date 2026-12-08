@@ -697,9 +697,9 @@ class UserInterface:
 
         t.insert(tk.END, f"Algorithm: {result.algorithm}\n", "title")
         t.insert(tk.END, "One-way cost: "
-                         + (str(result.cost) if found else "-") + " minutes\n")
+                         + (str(result.onewayCost) if found else "-") + " minutes\n")
         t.insert(tk.END, "Roundtrip cost: "
-                 + (str(result.cost * 2) if found else "-") + " minutes\n")
+                 + (str(result.onewayCost * 2) if found else "-") + " minutes\n")
         t.insert(tk.END, f"Runtime: {result.time_ms:.3f} ms\n")
         if found:
             t.insert(tk.END, f"Moves ({len(moves)}): "
