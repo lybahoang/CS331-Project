@@ -11,18 +11,21 @@ from include.Robot import *
 from include2.Type import *
 
 class PathPlanner:
-    def runSearch(self, map, algorithmName, robotNumber, goalLetter):
+    def __init__(self, map : Map):
+        self.map = map
+        
+    def runSearch(self, algorithmName, robotNumber, goalLetter):
         """Runs one algorithm and packs the outcome into a Result object."""
         ALGORITHMS = {
             "A*" : A_STAR_SEARCH
         }
 
         # Create the problem
-        robotRow, robotColumn = map.getRobotPosition(robotNumber)   # Get row, col of robot
+        robotRow, robotColumn = self.map.getRobotPosition(robotNumber)   # Get row, col of robot
         initialState = State(robotRow, robotColumn)
-        goalRow, goalColumn = map.getGoalPosition(goalLetter)       # Get row, col of goal
+        goalRow, goalColumn = self.map.getGoalPosition(goalLetter)       # Get row, col of goal
         goalState = State(goalRow, goalColumn)
-        problem = Problem(map, initialState, goalState)
+        problem = Problem(self.map, initialState, goalState)
 
         # Perform the search
         search = ALGORITHMS[algorithmName]
@@ -66,15 +69,15 @@ class PathPlanner:
             time_ms)
 
 
-    def computePaths(self, map):
+    def computePaths(self):
         """
             Compute for each robot, its paths to goals, and returns a list of
             Robot objects.
         """
         results : dict[tuple[RobotNumber, TaskName], float] = {}
 
-        for robotNumber in map.robotPositions.keys():       # for each robot
-            for goalLetter in map.pickupPositions.keys():    # for each goal
+        for robotNumber in self.map.robotPositions.keys():       # for each robot
+            for goalLetter in self.map.pickupPositions.keys():    # for each goal
                 result = self.runSearch(map, "A*", robotNumber, goalLetter) # perform A*
                 if not math.isinf(result.onewayCost):
                     results[(robotNumber, goalLetter)] = result.onewayCost * 2
