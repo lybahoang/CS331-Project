@@ -95,7 +95,7 @@ class UserInterface:
             row=0, column=5, padx=2)
 
         # edit mode
-        mode_box = ttk.LabelFrame(self.root, text="Click action", padding=4)
+        mode_box = ttk.LabelFrame(self.root, text="Customize the map", padding=4)
         mode_box.pack(side=tk.TOP, fill=tk.X, padx=6)
         self.mode = tk.StringVar(value="number")
         self.mode.trace_add("write", lambda *a: self._finish_entry())
