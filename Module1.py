@@ -47,7 +47,8 @@ def on_submit1(map, selection):
     result : Result = PathPlanner(map).runSearch(
         selection.algorithm,     # algorithm
         selection.robotNumber,   # robot number
-        selection.goalLetter    # goal letter 
+        selection.goalLetter,    # goal letter
+        selection.details        # details of the search on cmd?
     )
 
     return result

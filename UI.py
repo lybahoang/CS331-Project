@@ -174,9 +174,18 @@ class UserInterface:
                                      state="readonly", width=9)
         self.goal_box.grid(row=0, column=5, padx=4)
 
+        # NEW: show the details of how the search works?
+        self.details_var = tk.BooleanVar(value=False)
+        details_box = ttk.LabelFrame(sel, text="Show search details", padding=(6, 0))
+        details_box.grid(row=0, column=6, padx=(10, 2))
+        ttk.Radiobutton(details_box, text="Yes", value=True,
+                        variable=self.details_var).pack(side=tk.LEFT, padx=2)
+        ttk.Radiobutton(details_box, text="No", value=False,
+                        variable=self.details_var).pack(side=tk.LEFT, padx=2)
+
         # Submit sits on the same line as the search settings
         ttk.Button(sel, text="Submit", command=self._submit).grid(
-            row=0, column=6, padx=(14, 2))
+            row=0, column=7, padx=(14, 2))          # was column=6
 
         # submit + status
         bottom = ttk.Frame(self.root, padding=6)
@@ -602,7 +611,8 @@ class UserInterface:
         self.selection = Selection(
             self.algo_var.get(),    # which algorithm
             robot_num,     # which robot
-            goal_letter    # which goal
+            goal_letter,   # which goal
+            self.details_var.get()  # show details of the search on terminal?
         )
 
         self.status.set(

@@ -14,7 +14,7 @@ class PathPlanner:
     def __init__(self, map : Map):
         self.map = map
         
-    def runSearch(self, algorithmName, robotNumber, goalLetter):
+    def runSearch(self, algorithmName, robotNumber, goalLetter, details=False):
         """Runs one algorithm and packs the outcome into a Result object."""
         ALGORITHMS = {
             "A*" : A_STAR_SEARCH
@@ -30,7 +30,7 @@ class PathPlanner:
         # Perform the search
         search = ALGORITHMS[algorithmName]
         t0 = time.perf_counter()
-        outcome = search(problem)
+        outcome = search(problem, details=details)
         time_ms = (time.perf_counter() - t0) * 1000.0
 
         node, expanded = outcome
@@ -78,7 +78,7 @@ class PathPlanner:
 
         for robotNumber in self.map.robotPositions.keys():       # for each robot
             for goalLetter in self.map.pickupPositions.keys():    # for each goal
-                result = self.runSearch(map, "A*", robotNumber, goalLetter) # perform A*
+                result = self.runSearch("A*", robotNumber, goalLetter) # perform A*
                 if not math.isinf(result.onewayCost):
                     results[(robotNumber, goalLetter)] = result.onewayCost * 2
 
