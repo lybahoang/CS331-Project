@@ -76,7 +76,7 @@ class PathPlanner:
         for robotNumber in map.robotPositions.keys():       # for each robot
             for goalLetter in map.pickupPositions.keys():    # for each goal
                 result = self.runSearch(map, "A*", robotNumber, goalLetter) # perform A*
-                if result.cost is not None:
-                    results[(robotNumber, goalLetter)] = result.cost*2
+                if not math.isinf(result.onewayCost):
+                    results[(robotNumber, goalLetter)] = result.onewayCost * 2
 
         return results
