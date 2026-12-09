@@ -33,6 +33,14 @@ from include.PathPlanner import *
 
 
 def on_submit1(map, selection):
+    # print("--- Map")
+    # print("Size:", self.map.size())
+    # print("Robots:", self.map.robotPositions)
+    # print("Goals:", self.map.pickupPositions)
+    # print("Blocked:", self.map.blockedCells)
+    # print("Costs: ", self.map.costs)
+    # print("--- Selection:", self.selection)
+
     IMPLEMENTED_ALGORITHMS = {
         "A*"
     }
