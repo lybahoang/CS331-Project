@@ -39,8 +39,6 @@ def A_STAR_SEARCH(problem, heuristic=heuristic_function, details=False):
 
         # Check if the node is the goal
         if problem.isGoal(node.currentState):
-            print("****** Searching DONE! ******")
-            print()
             return node, expanded
 
         # Expanding the node
