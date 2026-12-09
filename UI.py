@@ -11,7 +11,8 @@ Requires only the Python standard library (tkinter).
 
 import math
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, filedialog
+import map_io
 from include.Map import Map
 from include.Selection import Selection
 from include.Result import Result
@@ -94,6 +95,23 @@ class UserInterface:
         ttk.Button(top, text="Clear all", command=self._clear_all).grid(
             row=0, column=5, padx=2)
 
+        # preset maps (row 1 of the top bar)
+        ttk.Label(top, text="Preset:").grid(row=1, column=0, sticky="e", pady=(4, 0))
+        self.preset_size_var = tk.StringVar(value=str(map_io.SIZES[0]))
+        ttk.Combobox(top, textvariable=self.preset_size_var, state="readonly", width=4,
+                     values=[str(n) for n in map_io.SIZES]).grid(row=1, column=1, padx=2, pady=(4, 0))
+        ttk.Label(top, text="Test case:").grid(row=1, column=2, sticky="e", pady=(4, 0))
+        self.preset_case_var = tk.StringVar(value="1")
+        ttk.Combobox(top, textvariable=self.preset_case_var, state="readonly", width=4,
+                     values=[str(i) for i in range(1, map_io.PRESETS_PER_SIZE + 1)]
+                     ).grid(row=1, column=3, padx=2, pady=(4, 0))
+        ttk.Button(top, text="Load preset", command=self._load_preset).grid(
+            row=1, column=4, padx=6, pady=(4, 0))
+        ttk.Button(top, text="Open…", command=self._open_map_file).grid(
+            row=1, column=5, padx=2, pady=(4, 0))
+        ttk.Button(top, text="Save…", command=self._save_map_file).grid(
+            row=1, column=6, padx=2, pady=(4, 0))
+        
         # edit mode
         mode_box = ttk.LabelFrame(self.root, text="Customize the map", padding=4)
         mode_box.pack(side=tk.TOP, fill=tk.X, padx=6)
@@ -538,6 +556,53 @@ class UserInterface:
         self.status.set("Map changed - press Submit to confirm.")
 
     # ---------------------------------------------------- grid-level ops --
+    def _apply_map(self, m, label):
+        """Replaces the grid by the content of a Map. The user can keep editing."""
+        self._finish_entry()
+        self.row, self.column = m.rows, m.columns
+        self.row_var.set(str(m.rows))
+        self.column_var.set(str(m.columns))
+        self.blocked = set(m.blockedCells)
+        self.robots = {pos: n for n, pos in m.robotPositions.items()}
+        self.pickups = {pos: l for l, pos in m.pickupPositions.items()}
+        self.numbers = {p: v for p, v in m.costs.items() if v != 1}   # chỉ ô có cost khác 1
+        self._after_edit()
+        self.canvas.xview_moveto(0)
+        self.canvas.yview_moveto(0)
+        self.status.set(f"Loaded {label}. You can still edit it; press Submit to confirm.")
+
+    def _load_preset(self):
+        n, i = int(self.preset_size_var.get()), int(self.preset_case_var.get())
+        try:
+            m = map_io.load_preset(n, i)
+        except FileNotFoundError:
+            messagebox.showerror("Preset not found",
+                                 "Run  python map_io.py  once to create the preset maps.")
+            return
+        self._apply_map(m, f"preset {n}x{n} #{i}")
+
+    def _open_map_file(self):
+        path = filedialog.askopenfilename(initialdir=map_io.MAP_DIR,
+                                          filetypes=[("Map JSON", "*.json")])
+        if path:
+            try:
+                self._apply_map(map_io.load_map(path), path)
+            except (ValueError, KeyError) as e:
+                messagebox.showerror("Invalid map file", str(e))
+
+    def _save_map_file(self):
+        """Saves the current grid (preset + edits, or hand-made) as a reusable test."""
+        self._finish_entry()
+        m = self._make_map()
+        if not map_io.validate(m) and not messagebox.askyesno(
+                "Warning", "A robot cannot reach some pickup. Save anyway?"):
+            return
+        path = filedialog.asksaveasfilename(initialdir=map_io.MAP_DIR, defaultextension=".json",
+                                            filetypes=[("Map JSON", "*.json")])
+        if path:
+            map_io.save_map(path, m)
+            self.status.set(f"Saved map to {path}")
+
     def _resize(self):
         self._finish_entry()
         try:
@@ -571,16 +636,11 @@ class UserInterface:
         self._after_edit()
 
 
-    def _build_map(self):
-        """Builds a Map object from the grid as it is right now and stores
-        it in self.map. Used by Submit and (in UI2) by Schedule."""
-        # UI stores (row, col) -> number / letter; the Map wants the reverse:
-        # robotNumber -> (row, col) and pickupTask -> (row, col)
-        robot_positions = {n: pos for pos, n in sorted(self.robots.items(),
-                                                        key=lambda kv: kv[1])}
-        pickup_positions = {l: pos for pos, l in sorted(self.pickups.items(),
-                                                        key=lambda kv: kv[1])}
-        self.map = Map(
+    def _make_map(self):
+        """Builds a Map from the grid as it is right now (does not store it)."""
+        robot_positions = {n: pos for pos, n in sorted(self.robots.items(), key=lambda kv: kv[1])}
+        pickup_positions = {l: pos for pos, l in sorted(self.pickups.items(), key=lambda kv: kv[1])}
+        return Map(
             rows=self.row,
             columns=self.column,
             blockedCells=sorted(self.blocked),
@@ -588,6 +648,13 @@ class UserInterface:
             pickupPositions=pickup_positions,
             cellCosts=dict(self.numbers),
         )
+    
+    def _build_map(self):
+        """Builds a Map object from the grid as it is right now and stores
+        it in self.map. Used by Submit and (in UI2) by Schedule."""
+        # UI stores (row, col) -> number / letter; the Map wants the reverse:
+        # robotNumber -> (row, col) and pickupTask -> (row, col)
+        self.map = self._make_map()
         return self.map
 
 
@@ -703,9 +770,9 @@ class UserInterface:
                    expanded  : list[(row, col)]  cells in expansion order
                    time_ms   : float             running time in milliseconds
         An empty/None solution is reported as "No solution found"."""
-        solution = result.solution
-        expanded = result.expanded
-        moves = list(result.moves or [])
+        solution = result.solution if result is not None else []
+        expanded = result.expanded if result is not None else []
+        moves = list(result.moves if result is not None else [])
         found = bool(solution)
 
         self.clearPath()

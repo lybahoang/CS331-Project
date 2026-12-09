@@ -42,6 +42,7 @@ import pprint
 import re
 import tkinter as tk
 from tkinter import ttk, messagebox
+import map_io
 
 from UI import (UserInterface, DEFAULT_ROWS, DEFAULT_COLUMNS, MODES,
                 ALGORITHMS, MAX_ROWS, MAX_COLUMNS, COLOR_BG, COLOR_HDR_BG,
@@ -202,6 +203,23 @@ class SchedulingInterface(UserInterface):
             row=0, column=4, padx=6)
         ttk.Button(top, text="Clear all", command=self._clear_all).grid(
             row=0, column=5, padx=2)
+
+        # preset maps (row 1 of the top bar)
+        ttk.Label(top, text="Preset:").grid(row=1, column=0, sticky="e", pady=(4, 0))
+        self.preset_size_var = tk.StringVar(value=str(map_io.SIZES[0]))
+        ttk.Combobox(top, textvariable=self.preset_size_var, state="readonly", width=4,
+                        values=[str(n) for n in map_io.SIZES]).grid(row=1, column=1, padx=2, pady=(4, 0))
+        ttk.Label(top, text="Test case:").grid(row=1, column=2, sticky="e", pady=(4, 0))
+        self.preset_case_var = tk.StringVar(value="1")
+        ttk.Combobox(top, textvariable=self.preset_case_var, state="readonly", width=4,
+                        values=[str(i) for i in range(1, map_io.PRESETS_PER_SIZE + 1)]
+                        ).grid(row=1, column=3, padx=2, pady=(4, 0))
+        ttk.Button(top, text="Load preset", command=self._load_preset).grid(
+            row=1, column=4, padx=6, pady=(4, 0))
+        ttk.Button(top, text="Open…", command=self._open_map_file).grid(
+            row=1, column=5, padx=2, pady=(4, 0))
+        ttk.Button(top, text="Save…", command=self._save_map_file).grid(
+            row=1, column=6, padx=2, pady=(4, 0))
 
         mode_box = ttk.LabelFrame(left, text="Customize the map", padding=4)
         mode_box.pack(side=tk.TOP, fill=tk.X, padx=6)
