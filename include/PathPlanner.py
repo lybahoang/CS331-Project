@@ -8,6 +8,7 @@ from include.Problem import *
 from include.State import *
 from algorithms.AStar import *
 from include.Robot import *
+from include2.Type import *
 
 class PathPlanner:
     def runSearch(self, map, algorithmName, robotNumber, goalLetter):
@@ -33,7 +34,15 @@ class PathPlanner:
         expanded = [(s.row, s.col) for s in expanded]
 
         if node is None:                          # no solution
-            return Result(algorithmName, None, [], [], expanded, time_ms)
+            return Result(
+                algorithmName,
+                robotNumber,
+                goalLetter,
+                math.inf,
+                [],
+                [],
+                expanded,
+                time_ms)
 
         # Walk back from the goal node to the start to recover path and moves
         solution, moves = [], []
@@ -62,12 +71,12 @@ class PathPlanner:
             Compute for each robot, its paths to goals, and returns a list of
             Robot objects.
         """
-        results = {}
+        results : dict[tuple[RobotNumber, TaskName], float] = {}
 
         for robotNumber in map.robotPositions.keys():       # for each robot
             for goalLetter in map.pickupPositions.keys():    # for each goal
                 result = self.runSearch(map, "A*", robotNumber, goalLetter) # perform A*
                 if result.cost is not None:
-                    results[(robotNumber, goalLetter)] = result.cost
+                    results[(robotNumber, goalLetter)] = result.cost*2
 
         return results
