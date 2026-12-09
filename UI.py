@@ -14,6 +14,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from include.Map import Map
 from include.Selection import Selection
+from include.Result import Result
 
 
 # --------------------------------------------------------------------------
@@ -560,6 +561,27 @@ class UserInterface:
         self.blocked.clear()
         self._after_edit()
 
+
+    def _build_map(self):
+        """Builds a Map object from the grid as it is right now and stores
+        it in self.map. Used by Submit and (in UI2) by Schedule."""
+        # UI stores (row, col) -> number / letter; the Map wants the reverse:
+        # robotNumber -> (row, col) and pickupTask -> (row, col)
+        robot_positions = {n: pos for pos, n in sorted(self.robots.items(),
+                                                        key=lambda kv: kv[1])}
+        pickup_positions = {l: pos for pos, l in sorted(self.pickups.items(),
+                                                        key=lambda kv: kv[1])}
+        self.map = Map(
+            rows=self.row,
+            columns=self.column,
+            blockedCells=sorted(self.blocked),
+            robotPositions=robot_positions,
+            pickupPositions=pickup_positions,
+            cellCosts=dict(self.numbers),
+        )
+        return self.map
+
+
     # ------------------------------------------------------------ submit --
     def _submit(self):
         self._finish_entry()
@@ -572,22 +594,8 @@ class UserInterface:
                                    "Place at least one pickup location.")
             return
 
-        # UI stores (row, col) -> number / letter; the Map wants the reverse:
-        # robotNumber -> (row, col) and pickupTask -> (row, col)
-        robot_positions = {n: pos for pos, n in sorted(self.robots.items(),
-                                                       key=lambda kv: kv[1])}
-        pickup_positions = {l: pos for pos, l in sorted(self.pickups.items(),
-                                                        key=lambda kv: kv[1])}
-
         # Create a Map object for the map inputted by the user
-        self.map = Map(
-            rows=self.row,      
-            columns=self.column,
-            blockedCells=sorted(self.blocked),
-            robotPositions=robot_positions,
-            pickupPositions=pickup_positions,
-            cellCosts=dict(self.numbers),
-        )
+        self._build_map()
 
         robot_num = int(self.robot_var.get().split()[-1])
         goal_letter = self.goal_var.get()
@@ -614,7 +622,8 @@ class UserInterface:
     
         self.clearResults()
         if self.on_submit1 is not None:
-            self.on_submit1(self.map, self.selection)
+            result : Result = self.on_submit1(self.map, self.selection)
+            self.showResults(result)
 
 
         # -- path drawing ------------------------------------------------------
@@ -671,7 +680,7 @@ class UserInterface:
     # -- results display -----------------------------------------------------
     COLOR_PATH = "red"
 
-    def showResults(self, result, draw_path=True):
+    def showResults(self, result : Result, draw_path=True):
         """Shows the outcome of a search in the Results panel and
         (optionally) draws the solution path on the map.
 

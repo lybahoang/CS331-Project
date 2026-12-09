@@ -1,39 +1,61 @@
 from UI import *
 from include.PathPlanner import *
 
-def createUI():
-    """ 
-        Create the User Interface and pass it a function to handle when
-        user clicks on the Submit button
-    """
-    ui = None
+# def createUI():
+#     """ 
+#         Create the User Interface and pass it a function to handle when
+#         user clicks on the Submit button
+#     """
+#     ui = None
 
-    def on_submit1(map, selection):
-        IMPLEMENTED_ALGORITHMS = {
-            "A*"
-        }
+#     def on_submit1(map, selection):
+#         IMPLEMENTED_ALGORITHMS = {
+#             "A*"
+#         }
 
-        if selection.algorithm not in IMPLEMENTED_ALGORITHMS:
-            messagebox.showinfo(
-                "Not available",
-                f"{selection.algorithm} has not been implemented yet.")
-            return
+#         if selection.algorithm not in IMPLEMENTED_ALGORITHMS:
+#             messagebox.showinfo(
+#                 "Not available",
+#                 f"{selection.algorithm} has not been implemented yet.")
+#             return
 
-        # Run the algorithm on the map and the user's choice
-        result = PathPlanner().runSearch(
-            map,        # map
-            selection.algorithm,     # algorithm
-            selection.robotNumber,   # robot number
-            selection.goalLetter    # goal letter 
-        )
-        ui.showResults(result)          # draws the path + fills Results panel
+#         # Run the algorithm on the map and the user's choice
+#         result = PathPlanner().runSearch(
+#             map,        # map
+#             selection.algorithm,     # algorithm
+#             selection.robotNumber,   # robot number
+#             selection.goalLetter    # goal letter 
+#         )
+#         ui.showResults(result)          # draws the path + fills Results panel
 
-    ui = UserInterface(on_submit1=on_submit1)
-    return ui
+#     ui = UserInterface(on_submit1=on_submit1)
+#     return ui
 
+
+def on_submit1(map, selection):
+    IMPLEMENTED_ALGORITHMS = {
+        "A*"
+    }
+
+    if selection.algorithm not in IMPLEMENTED_ALGORITHMS:
+        messagebox.showinfo(
+            "Not available",
+            f"{selection.algorithm} has not been implemented yet.")
+        return
+
+    # Run the algorithm on the map and the user's choice
+    result : Result = PathPlanner().runSearch(
+        map,        # map
+        selection.algorithm,     # algorithm
+        selection.robotNumber,   # robot number
+        selection.goalLetter    # goal letter 
+    )
+
+    return result
 
 def main():
-    createUI().run()
+    ui = UserInterface(on_submit1=on_submit1)
+    ui.run()
 
 
 if __name__ == '__main__':
