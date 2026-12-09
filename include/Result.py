@@ -4,7 +4,7 @@ class Result:
     """Outcome of one search algorithm, as displayed by UserInterface.showResults().
 
     algorithm : str                 e.g. "A*"
-    oneWaycost  : int | None        oneway cost to the solution 
+    oneWaycost  : int               oneway cost to the solution 
     robotNumber :                   the robot number performing the task
     goalLetter  :                   the pickup task name
     solution  : list[(row, col)]    cells from start to goal ([] if none)
