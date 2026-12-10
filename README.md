@@ -10,7 +10,6 @@
 1. **Robot**: Represent a robot, whose attributes:
     + name: robot number/name such as 1, 2, 3, ...
     + depotLocation: the depot in which the robot starts (row, col)
-    + reachableGoals: a dictionary of pair {(row, col) : Result}
 
 2. **Slot**: Represent a time slot, whose attributes:
     + number: slot number such as 1, 2, 3, ...
@@ -19,10 +18,6 @@
 3. **Task**: Represent a task, whose attributes
     + name: task name such as A, B, C, ...
     + pickupLocation: the pickup location of the task in the map (row, col)
-    + possibleSlots: a list of slot numbers, such as 1, 2, 3, ... that can be assigned to the tasks 
-    + possibleRobots: a list of robot numbers, such as 1, 2, 3, ... that can be assigned to the tasks
-    + assignedSlot: the slot that is assigned to the task (a Slot object)
-    + assignedRobot: the robot that is assigned to the task (a Robot object)
 
 
 4. **Map**: Represent a map, whose attributes
@@ -50,6 +45,37 @@
     1. User configures a map => Store in a Map object
     2. User selects an algorithm, a robot, and a goal => Store in a Selection object
     3. User click Submit => Map and Selection objects are sent to a handler
-    4. The handler passes Map and Selection to runSearch() method of the PathPlanner
+    4. The handler passes Map, algorithm, robot, and goal to runSearch() method of the PathPlanner
     5. The PathPlanner runs the search and returns a Result object to the handler
     6. The handler tells the UI to displays the searching result.
+
+
+# Module 2: Robot Task Scheduling
+**A. Problem representation**
+1. Class CSP, whose attributes include
+    + variables: a list of task names/goal letters
+    + domain: a dictionary of pairs {taskName : [(robotNumber, slotNumber)]}    // contain all possible pairs, even if inconsistent
+    + unaryConstraints: a dictionary of dictionaries\
+        unaryConstraints = {\
+                slotSpecific : { taskName : [slotNumber1, slotNumber2, ...],\
+                ...\
+                },\
+                robotSpecific : { taskName : [robotNumber1, robotNumber2, ...],\
+                ...\
+                }\
+            }
+    + binaryConstraints : a dictionary of lists\
+            binaryConstraints = {\
+                completedBefore : [(taskName_i, taskName_j), ...],\
+                completedSameTime : [(taskName_i, taskName_j), ...]\
+            }
+    + robotEligibility : a dictionary\
+            robotEligibility = {\
+                (robotNumber, taskName) : cost,\
+                ...\
+            }\
+    + availableSlots : list(Slot)
+    + availableRobots : list(robotNumber)
+    whose functions should include at least:
+        + buildDomain(): initialize ***domain*** from unaryConstraints[slotSpecific] and unaryConstraints[robotSpecific]
+        + nodeConsistency(): to perform node consistency using the slot.duration >= robotEligibility[(robot, task)]

@@ -8,6 +8,7 @@ from include.Problem import *
 from include.State import *
 from algorithms.AStar import *
 from algorithms.GreedyBFS import *
+from algorithms.DFS import *
 from include.Robot import *
 from include2.Type import *
 
@@ -19,7 +20,8 @@ class PathPlanner:
         """Runs one algorithm and packs the outcome into a Result object."""
         IMPLEMENTED_ALGORITHMS = {
             "A*" : A_STAR_SEARCH,
-            "Greedy" : GREEDY_BEST_FIRST_SEARCH
+            "Greedy" : GREEDY_BEST_FIRST_SEARCH,
+            "DFS" : DFS
         }
 
         # Create the problem
