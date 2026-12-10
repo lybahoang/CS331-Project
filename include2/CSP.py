@@ -3,10 +3,10 @@ from include2.Constraint import *
 
 class CSP:
     def __init__(self,
-                 variables : set[Variable],
-                 constraints : set[Constraint],
-                 slots : set[SlotNumber],
-                 robots : set[RobotNumber]):
+                 variables : list[Variable],
+                 constraints : list[Constraint],
+                 slots : list[SlotNumber],
+                 robots : list[RobotNumber]):
         self.variables = variables
         self.constraints = constraints
         self.slots = slots

@@ -32,8 +32,10 @@ def on_schedule(map : Map,
     robots = list(map.robotPositions.keys())
     random.shuffle(tasks)
     random.shuffle(robots)
+    print(tasks)
+    print(robots)
     scheduler : TaskScheduler = TaskScheduler(
-        set(tasks), slots, set(robots),
+        tasks, slots, robots,
         robotsAbilities,
         unaryConstraints,
         binaryConstraints,
