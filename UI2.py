@@ -53,6 +53,9 @@ ROBOT_SPECIFIC = "robot_specific"
 BEFORE = "before"
 SAME = "same"
 BEFORE_OR_SAME = "before_or_same"
+SCHEDULING_ALGORITHMS = ("Backtracking",
+                         "Backtracking + MRV",
+                         "Backtracking + MRV + FC")
 DEFAULT_SLOT_COUNT = 3
 DEFAULT_SLOT_MINUTES = "60"
 VIEW_W, VIEW_H = 520, 340  # visible map area in pixels; bigger maps scroll
@@ -372,6 +375,19 @@ class SchedulingInterface(UserInterface):
                                           textvariable=self.prec_check)
         self.prec_check_label.pack(side=tk.TOP, anchor="w")
 
+        # which CSP algorithm Schedule runs
+        algo_box = ttk.LabelFrame(right, text="Scheduling settings",
+                                  padding=6, style="Bold.TLabelframe")
+        algo_box.pack(side=tk.TOP, fill=tk.X, padx=6, pady=(6, 0))
+        ttk.Label(algo_box, text="Algorithm:").pack(side=tk.LEFT)
+        self.sched_algo_var = tk.StringVar(value=SCHEDULING_ALGORITHMS[0])
+        algo_list = ttk.Combobox(algo_box, textvariable=self.sched_algo_var,
+                                 values=SCHEDULING_ALGORITHMS,
+                                 state="readonly", width=26)
+        algo_list.pack(side=tk.LEFT, padx=4)
+        algo_list.bind("<<ComboboxSelected>>",
+                       lambda e: self._mark_changed())
+
         # schedule button + status
         bottom = ttk.Frame(right, padding=6)
         bottom.pack(side=tk.TOP, fill=tk.X)
@@ -678,7 +694,14 @@ class SchedulingInterface(UserInterface):
                 self.slots,
                 self.unary_constraints,
                 self.precedence_constraints,
+                self.sched_algo_var.get(),
                 self.sched_details_var.get())
+            if result is None:              # algorithm not available yet
+                self.clearSchedulingResult()
+                messagebox.showinfo(
+                "Not available",
+                f"{self.sched_algo_var.get()} has not been implemented yet.")
+                return
             self.showSchedulingResult(result)
 
     # ------------------------------------------------------ confirmation --

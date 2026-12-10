@@ -84,10 +84,16 @@ class TaskScheduler:
         return constraints
     
 
-    def scheduleBackTracking(self) -> SchedulingResult:
-        # Call the backtracking algorithm and measure its runtime
+    def schedule(self, algorithm : str) -> SchedulingResult:
+        IMPLEMENTED_ALGORITHMS = {
+            "Backtracking" : BACKTRACKING
+        }
+
+        # Call the chose scheduling algorithm and measure its runtime
+        chosenSchedulingAlgorithm = IMPLEMENTED_ALGORITHMS.get(algorithm)
+        if chosenSchedulingAlgorithm is None: return None
         start = time.perf_counter()
-        solution, numBacktracks, numRecursiveCalls = BACKTRACKING(self.csp, self.details)
+        solution, numBacktracks, numRecursiveCalls = chosenSchedulingAlgorithm(self.csp, self.details)
         end = time.perf_counter()
 
         # Return a SchedulingResult object

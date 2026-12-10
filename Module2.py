@@ -8,6 +8,7 @@ def on_schedule(map : Map,
                 slots : dict[SlotNumber, SlotDuration],
                 unaryConstraints : dict[str, dict[any, list]],
                 binaryConstraints : dict[str, dict[any, list]],
+                algorithm : str,
                 details : bool = False) -> SchedulingResult:
     # Get the PathPlanner in Module 1 to compute the costs that each robot goes
     # to the pickup locations
@@ -37,7 +38,7 @@ def on_schedule(map : Map,
         unaryConstraints,
         binaryConstraints,
         details)
-    schedulingResult : SchedulingResult = scheduler.scheduleBackTracking()
+    schedulingResult : SchedulingResult = scheduler.schedule(algorithm)
 
     # Display the scheduling result on the terminal
     # print("\n--- Scheduling result ---")
