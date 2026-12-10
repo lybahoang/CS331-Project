@@ -16,7 +16,7 @@ class PathPlanner:
         
     def runSearch(self, algorithmName, robotNumber, goalLetter, details=False):
         """Runs one algorithm and packs the outcome into a Result object."""
-        ALGORITHMS = {
+        IMPLEMENTED_ALGORITHMS = {
             "A*" : A_STAR_SEARCH
         }
 
@@ -28,7 +28,8 @@ class PathPlanner:
         problem = Problem(self.map, initialState, goalState)
 
         # Perform the search
-        search = ALGORITHMS[algorithmName]
+        search = IMPLEMENTED_ALGORITHMS.get(algorithmName)
+        if search is None: return None
         t0 = time.perf_counter()
         outcome = search(problem, details=details)
         time_ms = (time.perf_counter() - t0) * 1000.0

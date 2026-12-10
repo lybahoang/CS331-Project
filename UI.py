@@ -700,7 +700,12 @@ class UserInterface:
         self.clearResults()
         if self.on_submit1 is not None:
             result : Result = self.on_submit1(self.map, self.selection)
-            self.showResults(result)
+            if result is None:
+                messagebox.showinfo(
+                "Not available",
+                f"{self.selection.algorithm} has not been implemented yet.")
+            else: self.showResults(result)
+            
 
 
         # -- path drawing ------------------------------------------------------

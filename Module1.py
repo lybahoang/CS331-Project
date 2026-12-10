@@ -41,16 +41,6 @@ def on_submit1(map, selection):
     # print("Costs: ", self.map.costs)
     # print("--- Selection:", self.selection)
 
-    IMPLEMENTED_ALGORITHMS = {
-        "A*"
-    }
-
-    if selection.algorithm not in IMPLEMENTED_ALGORITHMS:
-        messagebox.showinfo(
-            "Not available",
-            f"{selection.algorithm} has not been implemented yet.")
-        return
-
     # Run the algorithm on the map and the user's choice
     result : Result = PathPlanner(map).runSearch(
         selection.algorithm,     # algorithm
