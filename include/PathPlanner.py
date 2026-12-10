@@ -7,6 +7,7 @@ import time
 from include.Problem import *
 from include.State import *
 from algorithms.AStar import *
+from algorithms.DFS import *
 from include.Robot import *
 from include2.Type import *
 
@@ -17,7 +18,8 @@ class PathPlanner:
     def runSearch(self, algorithmName, robotNumber, goalLetter, details=False):
         """Runs one algorithm and packs the outcome into a Result object."""
         IMPLEMENTED_ALGORITHMS = {
-            "A*" : A_STAR_SEARCH
+            "A*" : A_STAR_SEARCH,
+            "DFS" : DFS
         }
 
         # Create the problem
