@@ -1,29 +1,15 @@
 from include2.Type import *
 from include2.Constraint import *
-
+import random
 class CSP:
     def __init__(self,
                  variables : list[Variable],
-                 constraints : list[Constraint],
-                 slots : list[SlotNumber],
-                 robots : list[RobotNumber]):
+                 domains : dict[Variable, tuple[DomainValue]],
+                 constraints : list[Constraint]):
+        random.shuffle(variables)
         self.variables = variables
         self.constraints = constraints
-        self.slots = slots
-        self.robots = robots
-        self.domains = self.buildInitialDomain()
-
-    def buildInitialDomain(self) -> list[Variable, list[DomainValue]]:
-        domains = {}
-
-        for task in self.variables:
-            domains[task] = [
-                (robot, slot)
-                for robot in self.robots
-                for slot in self.slots
-            ]
-
-        return domains
+        self.domains = domains
 
 
 # robots = [1, 2, 3]
