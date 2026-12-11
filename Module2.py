@@ -1,67 +1,75 @@
 from UI2 import SchedulingInterface
 from include.PathPlanner import *
-from Module1 import on_submit1
+from Module1 import Module1Controller
 from include2.TaskScheduler import *
 import random
 
-def on_schedule(map : Map,
-                slots : dict[SlotNumber, SlotDuration],
-                unaryConstraints : dict[str, dict[any, list]],
-                binaryConstraints : dict[str, dict[any, list]],
-                algorithm : str,
-                details : bool = False) -> SchedulingResult:
-    # Get the PathPlanner in Module 1 to compute the costs that each robot goes
-    # to the pickup locations
-    robotsAbilities = PathPlanner(map).computePaths()
+class Module2Controller:
+    def __init__(self):
+        self.scheduler : TaskScheduler = None
+        self.lastConfig = None
 
-    # # display tasks in terminal
-    # print(f"\nTasks: {set(map.pickupPositions.keys())}")
-    # # display slots in terminal
-    # print(f"Slots: {slots}")
-    # # display robots in terminal
-    # print(f"Robots: {set(map.robotPositions.keys())}")
-    # # display abilities of robots in terminal
-    # print("Abilities of robots:", robotsAbilities)
-    # # display constraints in terminal
-    # print("Unary constraints:", unaryConstraints)
-    # print("Binary constraints:", binaryConstraints)
+    def on_schedule(self,
+                    map     : Map,
+                    slots   : dict[SlotNumber, SlotDuration],
+                    unaryConstraints    : dict[str, dict[any, list]],
+                    binaryConstraints   : dict[str, list[tuple]],
+                    algorithm   : str,
+                    details     : bool = False) -> SchedulingResult:
+        # Rebuild scheduler if inputs changed or it hasn't been created yet
+        currentConfig = (map, slots, unaryConstraints, binaryConstraints)
+        if self.scheduler is None or currentConfig != self.lastConfig:
+            self.scheduler = self._build_scheduler(
+                map, slots, unaryConstraints, binaryConstraints, details)
+            self.lastConfig = currentConfig
 
-    # shuffle the list of tasks and robots to have different solutions every
-    # time user clicks on the schedule button.
-    tasks = list(map.pickupPositions.keys())
-    robots = list(map.robotPositions.keys())
-    random.shuffle(tasks)
-    random.shuffle(robots)
-    print(tasks)
-    print(robots)
-    scheduler : TaskScheduler = TaskScheduler(
-        tasks, slots, robots,
-        robotsAbilities,
-        unaryConstraints,
-        binaryConstraints,
-        details)
-    schedulingResult : SchedulingResult = scheduler.schedule(algorithm)
+        print("----")
+        self._print_csp_state()
+        print("Algorithm:", algorithm)
+        print()
+        
+        schedulingResult = self.scheduler.schedule(algorithm)
+        return schedulingResult
 
-    # Display the scheduling result on the terminal
-    # print("\n--- Scheduling result ---")
-    # print("Status:", "infeasible" if not schedulingResult.schedule else "feasible")
-    # print("Solution:")
-    # for robotNumber, assignedWork in schedulingResult.schedule.items():
-    #     for taskName, slotNumber, _, _ in assignedWork:
-    #         print(f"Robot {robotNumber}: Task {taskName}, Slot {slotNumber}")
-    
-    # print("Number of backtracks: ", schedulingResult.numBacktracks)
-    # print("Number of recursive calls: ", schedulingResult.numRecursiveCalls)
-    # print(f"Runtime (ms): {schedulingResult.runtime:.4f}", )
+    def _build_scheduler(self,
+                         map     : Map,
+                         slots   : dict[SlotNumber, SlotDuration],
+                         unaryConstraints    : dict[str, dict[any, list]],
+                         binaryConstraints   : dict[str, list[tuple]],
+                         details    : bool) -> TaskScheduler:
+        robotsAbilities = PathPlanner(map).computePaths()
+        return TaskScheduler(
+            list(map.pickupPositions.keys()),
+            slots,
+            list(map.robotPositions.keys()),
+            robotsAbilities,
+            unaryConstraints,
+            binaryConstraints,
+            details
+        )
+        
+    def _print_csp_state(self) -> None:
+        if self.scheduler is None: return
 
-    return schedulingResult
-    
+        # Display the CSP problem to the terminal
+        print("Variables: ", self.scheduler.csp.variables)
+        for variable, values in self.scheduler.csp.domains.items():
+            print(f"Domain of {variable}: ", values)
+        for constraint in self.scheduler.csp.constraints:
+            print(constraint)
+
+    def on_generate_new_csp_instance(self) -> None:
+        if self.scheduler is not None:
+            self.scheduler.generate_new_csp_instance()
 
 
 def main():
+    controller1 = Module1Controller()
+    controller2 = Module2Controller()
     ui = SchedulingInterface(
-        on_schedule=on_schedule,
-        on_submit1=on_submit1
+        on_schedule=controller2.on_schedule,
+        on_submit1=controller1.on_submit1,
+        on_generate_new_csp_instance=controller2.on_generate_new_csp_instance
     )
     ui.run()
 
