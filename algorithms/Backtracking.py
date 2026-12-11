@@ -1,6 +1,24 @@
 from include2.CSP import *
 from include2.Type import *
 
+def nodeConsistency(csp : CSP):
+    for task in csp.domains:
+        for constraint in csp.constraints:
+            # find unary constraint on the task
+            is_matching_unary = (
+                isinstance(constraint, (SlotSpecificConstraint, RobotSpecificConstraint))
+                and constraint.task == task
+            )
+            # get the robot eligibility constraint on the task
+            is_eligibility = isinstance(constraint, RobotEligibilityConstraint)
+
+            if is_matching_unary or is_eligibility:
+                csp.domains[task] = [
+                    value
+                    for value in csp.domains[task]
+                    if constraint.isSatisfied({task: value})
+                ]
+
 def isComplete(csp : CSP, assignment : Assignment):
     """ 
         Verify if an assignment is complete. Returns True if assignment is
@@ -18,8 +36,10 @@ def isConsistent(csp : CSP, assignment : Assignment):
         on variables in the csp.
         Returns True if assignment is consistent; otherwise returns False
     """
-    for constraint in csp.constraints:
-        if constraint.isSatisfied(assignment) == False: return False
+    for constraint in csp.constraints: 
+        # verify only binary contraints because node consistency has been performed
+        if (isinstance(constraint, BinaryConstraint)
+            and constraint.isSatisfied(assignment) == False): return False
     return True
 
 
