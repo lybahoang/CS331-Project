@@ -158,12 +158,16 @@ def build_schedule_data(task_slots, task_robots, constraints):
 
 class SchedulingInterface(UserInterface):
     def __init__(self, row=DEFAULT_ROWS, column=DEFAULT_COLUMNS,
-                 on_schedule=None, on_submit1=None):
+                 on_schedule=None, on_submit1=None,
+                 on_generate_new_csp_instance=None):
         """on_schedule(slots, unary_constraints, precedence_constraints) is
         called on every successful Schedule click.
-        on_submit1(map, selection) is called on every Submit click (UI.py)."""
+        on_submit1(map, selection) is called on every Submit click (UI.py).
+        on_generate_new_csp_instance() is called on every click of the
+        "Generate a new instance" button."""
         # These must exist before UserInterface.__init__ calls _build_ui()
         self.on_schedule = on_schedule
+        self.on_generate_new_csp_instance = on_generate_new_csp_instance
         self.result_window = None           # Toplevel for the result table
         self.slot_vars = []
         self.task_vars = {}     # goal letter -> (robots StringVar, slots StringVar)
@@ -393,6 +397,12 @@ class SchedulingInterface(UserInterface):
         bottom.pack(side=tk.TOP, fill=tk.X)
         ttk.Button(bottom, text="Schedule", command=self._schedule).pack(
             side=tk.LEFT)
+
+        # disabled until the first successful Schedule click (see _schedule)
+        self.generate_button = ttk.Button(
+            bottom, text="Generate a new instance", state=tk.DISABLED,
+            command=self._generate_new_instance)
+        self.generate_button.pack(side=tk.LEFT, padx=(6, 0))
         
         # NEW: show the details of the CSP solving?
         self.sched_details_var = tk.BooleanVar(value=False)
@@ -404,8 +414,9 @@ class SchedulingInterface(UserInterface):
                         variable=self.sched_details_var).pack(side=tk.LEFT, padx=2)
         
         self.sched_status = tk.StringVar(value="Not scheduled yet.")
-        ttk.Label(bottom, textvariable=self.sched_status, wraplength=420,
-                  justify=tk.LEFT).pack(side=tk.LEFT, padx=10)
+        # on its own line, so the buttons can not push it out of the window
+        ttk.Label(right, textvariable=self.sched_status, wraplength=420,
+                  justify=tk.LEFT).pack(side=tk.TOP, anchor="w", padx=6)
 
         # (the scheduling result table lives in its own window, see
         #  _ensure_result_window / showSchedulingResult)
@@ -685,6 +696,8 @@ class SchedulingInterface(UserInterface):
         self.unary_constraints, self.precedence_constraints = \
             build_schedule_data(task_slots, task_robots, constraints)
 
+        self.generate_button.config(state=tk.NORMAL)
+
         self.showSchedule()
         self.sched_status.set("Review the slots, tasks and constraints below.")
 
@@ -703,6 +716,10 @@ class SchedulingInterface(UserInterface):
                 f"{self.sched_algo_var.get()} has not been implemented yet.")
                 return
             self.showSchedulingResult(result)
+
+    def _generate_new_instance(self):
+        if self.on_generate_new_csp_instance is not None:
+            self.on_generate_new_csp_instance()
 
     # ------------------------------------------------------ confirmation --
     def showSchedule(self):
