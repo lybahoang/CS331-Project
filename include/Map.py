@@ -87,3 +87,15 @@ class Map:
             if (row, col) == (taskRow, taskCol):
                 return taskName
         return None
+
+    def __eq__(self, other):
+        if not isinstance(other, Map):
+            return NotImplemented
+        return (
+            self.rows == other.rows
+            and self.columns == other.columns
+            and self.blockedCells == other.blockedCells
+            and self.robotPositions == other.robotPositions
+            and self.pickupPositions == other.pickupPositions
+            and self.costs == other.costs
+        )
