@@ -22,6 +22,7 @@ class Module2Controller:
             self.scheduler = self._build_scheduler(
                 map, slots, unaryConstraints, binaryConstraints, details)
             self.lastConfig = currentConfig
+        self.scheduler.details = details
 
         print("----")
         self._print_csp_state()
@@ -50,6 +51,14 @@ class Module2Controller:
         
     def _print_csp_state(self) -> None:
         if self.scheduler is None: return
+
+        # Display robots' abilities to the terminal
+        previousRobot = None
+        for (robot, task), roundTripCost in self.scheduler.robotsAbilities.items():
+            if previousRobot is not None and robot != previousRobot: print()
+            print(f"(R{robot}, {task}) - {roundTripCost} mins", end="   ")
+            previousRobot = robot
+        print()
 
         # Display the CSP problem to the terminal
         print("Variables: ", self.scheduler.csp.variables)
