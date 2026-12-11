@@ -30,6 +30,7 @@ class TaskScheduler:
             tasks,
             domains=self.__buildInitialDomain(),
             constraints=self.__buildConstraints())
+        nodeConsistency(self.csp)
         self.details = details
 
 
@@ -83,7 +84,7 @@ class TaskScheduler:
         return constraints
 
 
-    def __buildInitialDomain(self) -> list[Variable, list[DomainValue]]:
+    def __buildInitialDomain(self) -> dict[Variable, list[DomainValue]]:
             domains = {}
     
             for task in self.tasks:
