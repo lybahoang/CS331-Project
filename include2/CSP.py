@@ -4,7 +4,7 @@ import random
 class CSP:
     def __init__(self,
                  variables : list[Variable],
-                 domains : dict[Variable, tuple[DomainValue]],
+                 domains : dict[Variable, list[DomainValue]],
                  constraints : list[Constraint]):
         random.shuffle(variables)
         self.variables = variables
