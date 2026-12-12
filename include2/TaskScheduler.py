@@ -2,6 +2,7 @@ from include2.Type import *
 from include2.Constraint import *
 from include2.CSP import *
 from algorithms.Backtracking import *
+from algorithms.BacktrackingMRV import *
 from include2.SchedulingResult import *
 import time, random
 
@@ -105,7 +106,8 @@ class TaskScheduler:
 
     def schedule(self, algorithm : str) -> SchedulingResult:
         IMPLEMENTED_ALGORITHMS = {
-            "Backtracking" : BACKTRACKING
+            "Backtracking" : BACKTRACKING,
+            "Backtracking + MRV" : BACKTRACKING_MRV
         }
 
         # Call the chose scheduling algorithm and measure its runtime
