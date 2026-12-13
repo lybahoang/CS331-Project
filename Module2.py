@@ -1,4 +1,4 @@
-from UI2 import SchedulingInterface
+from Module2UI import Module2UI
 from include.PathPlanner import *
 from Module1 import Module1Controller
 from include2.TaskScheduler import *
@@ -75,7 +75,7 @@ class Module2Controller:
 def main():
     controller1 = Module1Controller()
     controller2 = Module2Controller()
-    ui = SchedulingInterface(
+    ui = Module2UI(
         on_schedule=controller2.on_schedule,
         on_submit1=controller1.on_submit1,
         on_generate_new_csp_instance=controller2.on_generate_new_csp_instance
