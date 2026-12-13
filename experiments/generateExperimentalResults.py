@@ -73,3 +73,4 @@ runTestCase(
 runTestCase(
     mapFile=ROOT / "map_presets/non_uni_cost_10x10.json",
     outputFile=HERE / "non_uni_cost_map_10x10_results.csv"
+)
