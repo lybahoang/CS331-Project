@@ -44,7 +44,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 import map_io
 
-from UI import (UserInterface, DEFAULT_ROWS, DEFAULT_COLUMNS, MODES,
+from Module1UI import (Module1UI, DEFAULT_ROWS, DEFAULT_COLUMNS, MODES,
                 ALGORITHMS, MAX_ROWS, MAX_COLUMNS, COLOR_BG, COLOR_HDR_BG,
                 HDR_W, HDR_H)
 
@@ -156,8 +156,10 @@ def build_schedule_data(task_slots, task_robots, constraints):
     return unary_constraints, precedence_constraints
 
 
-class SchedulingInterface(UserInterface):
-    def __init__(self, row=DEFAULT_ROWS, column=DEFAULT_COLUMNS,
+class Module2UI(Module1UI):
+    DEFAULT_TITLE_2 = "Module 2 - Robot Task Scheduling"
+    def __init__(self, title=DEFAULT_TITLE_2,
+                 row=DEFAULT_ROWS, column=DEFAULT_COLUMNS,
                  on_schedule=None, on_submit1=None,
                  on_generate_new_csp_instance=None):
         """on_schedule(slots, unary_constraints, precedence_constraints) is
@@ -165,7 +167,7 @@ class SchedulingInterface(UserInterface):
         on_submit1(map, selection) is called on every Submit click (UI.py).
         on_generate_new_csp_instance() is called on every click of the
         "Generate a new instance" button."""
-        # These must exist before UserInterface.__init__ calls _build_ui()
+        # These must exist before Module1UI.__init__ calls _build_ui()
         self.on_schedule = on_schedule
         self.on_generate_new_csp_instance = on_generate_new_csp_instance
         self.result_window = None           # Toplevel for the result table
@@ -176,7 +178,7 @@ class SchedulingInterface(UserInterface):
         self.unary_constraints = None       # {"slot_specific", "robot_specific"}
         self.precedence_constraints = None  # {"before", "same", "before_or_same"}
         super().__init__(row, column, on_submit1=on_submit1)
-        self.root.title("Module 2 - Robot Task Scheduling")
+        self.root.title(title)
 
     # ---------------------------------------------------------------- UI --
     def _build_ui(self):
@@ -486,7 +488,7 @@ class SchedulingInterface(UserInterface):
 
     # ----------------------------------------------------------- drawing --
     # _draw_headers, _update_scrollregion, hover and scrolling are inherited
-    # from UserInterface unchanged; only the visible area is made smaller so
+    # from Module1UI unchanged; only the visible area is made smaller so
     # the map and the scheduling panel fit side by side.
     def _redraw(self):
         super()._redraw()
@@ -958,7 +960,7 @@ class SchedulingInterface(UserInterface):
                                     COLOR_IDLE_BORDER, COLOR_MUTED)
                     
     # --- public accessors ---------------------------------------------------
-    # getMap() and getSelection() are inherited from UserInterface: they hold
+    # getMap() and getSelection() are inherited from Module1UI: they hold
     # the objects created by the last Submit click.
     def getSlots(self):
         """{slot_number: duration} from the last Schedule click (or None)."""
@@ -993,4 +995,4 @@ class SchedulingInterface(UserInterface):
 
 
 if __name__ == "__main__":
-    SchedulingInterface().run()
+    Module2UI().run()
