@@ -236,12 +236,22 @@ class SchedulingInterface(UserInterface):
             ttk.Radiobutton(mode_box, text=text, value=val,
                             variable=self.mode).pack(side=tk.LEFT, padx=4)
 
+        # fullscreen map: button, F11 toggles, Esc leaves
+        self.is_fullscreen = False
+        self.fullscreen_button = ttk.Button(mode_box, text="Fullscreen map",
+                                            command=self._toggle_fullscreen)
+        self.fullscreen_button.pack(side=tk.RIGHT, padx=4)
+        self.root.bind("<F11>", lambda e: self._toggle_fullscreen())
+        self.root.bind("<Escape>", self._on_escape)
+
         # Same map widget as UI.py: row / column index strips that follow the
         # scrolling, scrollbars for big maps, hover highlight, mouse wheel.
         #   corner | column numbers
         #   row nums | map canvas | vertical scrollbar
         #            | horizontal scrollbar
         map_frame = ttk.Frame(left)
+        self.left_panel, self.map_frame = left, map_frame
+        self.map_top_widgets = (top, mode_box)  # stay visible in fullscreen
         self.canvas = tk.Canvas(map_frame, bg=COLOR_BG, highlightthickness=0)
         self.col_header = tk.Canvas(map_frame, bg=COLOR_HDR_BG, width=1,
                                     height=HDR_H, highlightthickness=0)
@@ -325,6 +335,49 @@ class SchedulingInterface(UserInterface):
         bottom.pack(side=tk.BOTTOM, fill=tk.X)
         sel.pack(side=tk.BOTTOM, fill=tk.X, padx=6)
         map_frame.pack(side=tk.TOP, fill=tk.BOTH, expand=True, padx=6, pady=6)
+
+    # ------------------------------------------------------- fullscreen --
+    def _toggle_fullscreen(self):
+        """Switches between the normal window and a fullscreen map. The same
+        map widgets are kept, so the grid, scrolling and editing still work."""
+        self._finish_entry()
+        left = self.left_panel
+        entering = not self.is_fullscreen
+        if entering:
+            # remember how everything was packed (the order matters)
+            self.saved_root = [(w, w.pack_info())
+                               for w in self.root.pack_slaves()]
+            self.saved_left = [(w, w.pack_info()) for w in left.pack_slaves()]
+            for w, _ in self.saved_root:
+                if w is not left:
+                    w.pack_forget()         # hide the scheduling side
+            for w, _ in self.saved_left:
+                if w not in self.map_top_widgets and w is not self.map_frame:
+                    w.pack_forget()         # hide settings / status / results
+            left.pack_configure(fill=tk.BOTH, expand=True)
+        else:
+            for saved in (self.saved_left, self.saved_root):
+                for w, _ in saved:
+                    w.pack_forget()
+                for w, info in saved:
+                    w.pack(**info)
+
+        # let the map canvas stretch with the window (or go back to fixed size)
+        self.map_frame.grid_columnconfigure(1, weight=int(entering))
+        self.map_frame.grid_rowconfigure(1, weight=int(entering))
+        self.canvas.grid_configure(sticky="nsew" if entering else "")
+
+        self.is_fullscreen = entering
+        self.root.attributes("-fullscreen", entering)
+        self.fullscreen_button.config(
+            text="Exit fullscreen (Esc)" if entering else "Fullscreen map")
+
+    def _on_escape(self, event):
+        # Esc typed in a text box belongs to that box, not to the window
+        if isinstance(event.widget, (str, tk.Entry)):
+            return
+        if self.is_fullscreen:
+            self._toggle_fullscreen()
 
     def _build_schedule_panel(self, right):
         """Right side: time slots, tasks, precedence constraints, Schedule
