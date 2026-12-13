@@ -1,4 +1,4 @@
-# How to run Module 1: python Module1.py
+# How to run the simulator: python Simulator.py
 
 # What needs to be done on Module 1:
 1. implement DFS: DFS.py in algorithms/
