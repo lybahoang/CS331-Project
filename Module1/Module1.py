@@ -1,4 +1,4 @@
-from Module1UI import *
+from Module1.Module1UI import *
 from include.PathPlanner import *
 
 class Module1Controller:

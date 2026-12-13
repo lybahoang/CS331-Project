@@ -42,9 +42,9 @@ import pprint
 import re
 import tkinter as tk
 from tkinter import ttk, messagebox
-import map_io
+import Module2.map_io as map_io
 
-from Module1UI import (Module1UI, DEFAULT_ROWS, DEFAULT_COLUMNS, MODES,
+from Module1.Module1UI import (Module1UI, DEFAULT_ROWS, DEFAULT_COLUMNS, MODES,
                 ALGORITHMS, MAX_ROWS, MAX_COLUMNS, COLOR_BG, COLOR_HDR_BG,
                 HDR_W, HDR_H)
 

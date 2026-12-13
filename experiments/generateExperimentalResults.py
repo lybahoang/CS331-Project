@@ -1,8 +1,7 @@
-from map_io import *
+from Module2.map_io import *
 from include.PathPlanner import *
 from include.Result import *
 
-"maps/uni_cost_8x8.json"
 def runTestCase(mapFile : str, outputFile : str):
     IMPLEMENTED_ALGORITHMS = {
         "BFS" : BFS,
@@ -33,12 +32,12 @@ def runTestCase(mapFile : str, outputFile : str):
 
 # Test case 1: uni_cost_map_8x8.json
 runTestCase(
-    mapFile="maps/uni_cost_8x8.json",
+    mapFile="map_presets/uni_cost_8x8.json",
     outputFile="experiments/uni_cost_map_8x8_results.csv"
 )
 
 # Test case 2: on unreachable_customize_8x8.json
 runTestCase(
-    mapFile="maps/non_uni_cost_8x8.json",
+    mapFile="map_presets/non_uni_cost_8x8.json",
     outputFile="experiments/non_uni_cost_map_8x8_results.csv"
 )

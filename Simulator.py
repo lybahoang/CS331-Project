@@ -1,6 +1,6 @@
 from SimulatorUI import SimulatorUI
-from Module1 import Module1Controller
-from Module2 import Module2Controller
+from Module1.Module1 import Module1Controller
+from Module2.Module2 import Module2Controller
 
 def main():
     controller1 = Module1Controller()

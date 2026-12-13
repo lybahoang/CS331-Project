@@ -1,6 +1,6 @@
-from Module2UI import Module2UI
+from Module2.Module2UI import Module2UI
 from include.PathPlanner import *
-from Module1 import Module1Controller
+from Module1.Module1 import Module1Controller
 from include2.TaskScheduler import *
 import random
 

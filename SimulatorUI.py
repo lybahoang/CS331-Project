@@ -1,4 +1,4 @@
-from Module2UI import SchedulingInterface
+from Module2.Module2UI import SchedulingInterface
 
 
 class SimulatorUI(SchedulingInterface):

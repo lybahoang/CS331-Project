@@ -12,7 +12,7 @@ Requires only the Python standard library (tkinter).
 import math
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
-import map_io
+import Module2.map_io as map_io
 from include.Map import Map
 from include.Selection import Selection
 from include.Result import Result
