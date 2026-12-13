@@ -9,10 +9,14 @@ Run:  python grid_map.py
 Requires only the Python standard library (tkinter).
 """
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1])) 
+
 import math
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
-import Module2.map_io as map_io
+import map_io as map_io
 from include.Map import Map
 from include.Selection import Selection
 from include.Result import Result

@@ -1,8 +1,12 @@
 import json, os, random
 from collections import deque
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+
 from include.Map import *                 # chỉnh theo tên file chứa class Map của bạn
 
-MAP_DIR = "maps"
+MAP_DIR = "map_presets"
 SIZES = [5, 10, 15, 20, 30]
 PRESETS_PER_SIZE = 5
 # size -> (số robot, số pickup); chỉnh tuỳ ý
@@ -84,7 +88,7 @@ def generate_presets():
     for n in SIZES:
         for i in range(1, PRESETS_PER_SIZE + 1):
             save_map(preset_path(n, i), generate_one(n, i))
-    print("Đã tạo", len(SIZES) * PRESETS_PER_SIZE, "map trong", MAP_DIR)
+    print("Created", len(SIZES) * PRESETS_PER_SIZE, "maps in", MAP_DIR)
 
 if __name__ == "__main__":
     generate_presets()

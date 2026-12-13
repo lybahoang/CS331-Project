@@ -37,12 +37,15 @@ Confirmation panel / hands them to the caller:
 
 Run through Module2.py  (or directly:  python UI2.py)
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pprint
 import re
 import tkinter as tk
 from tkinter import ttk, messagebox
-import Module2.map_io as map_io
+import map_io as map_io
 
 from Module1.Module1UI import (Module1UI, DEFAULT_ROWS, DEFAULT_COLUMNS, MODES,
                 ALGORITHMS, MAX_ROWS, MAX_COLUMNS, COLOR_BG, COLOR_HDR_BG,

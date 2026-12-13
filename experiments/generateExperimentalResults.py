@@ -1,6 +1,15 @@
-from Module2.map_io import *
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # thư mục gốc của project
+
+from map_io import *
 from include.PathPlanner import *
 from include.Result import *
+
+from map_io import *
+
+HERE = Path(__file__).resolve().parent   # experiments/
+ROOT = HERE.parent                       # project root
 
 def runTestCase(mapFile : str, outputFile : str):
     IMPLEMENTED_ALGORITHMS = {
@@ -32,12 +41,12 @@ def runTestCase(mapFile : str, outputFile : str):
 
 # Test case 1: uni_cost_map_8x8.json
 runTestCase(
-    mapFile="map_presets/uni_cost_8x8.json",
-    outputFile="experiments/uni_cost_map_8x8_results.csv"
+    mapFile=ROOT / "map_presets/uni_cost_8x8.json",
+    outputFile=HERE / "uni_cost_map_8x8_results.csv"
 )
 
 # Test case 2: on unreachable_customize_8x8.json
 runTestCase(
-    mapFile="map_presets/non_uni_cost_8x8.json",
-    outputFile="experiments/non_uni_cost_map_8x8_results.csv"
+    mapFile=ROOT / "map_presets/non_uni_cost_8x8.json",
+    outputFile=HERE / "non_uni_cost_map_8x8_results.csv"
 )

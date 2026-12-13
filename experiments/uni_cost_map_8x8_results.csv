@@ -1,49 +1,49 @@
 Robot,Goal,Algorithm,Path Found,Moves,Oneway Cost (min),Expanded,Runtime (ms)
-Robot 1,A,BFS,Yes,13,13,44,0.8902
-Robot 1,A,DFS,Yes,17,17,18,0.3511
-Robot 1,A,UCS,Yes,13,13,46,0.8946
-Robot 1,A,Greedy,Yes,17,17,19,0.3488
-Robot 1,A,A*,Yes,13,13,32,0.7219
+Robot 1,A,BFS,Yes,13,13,44,0.8913
+Robot 1,A,DFS,Yes,17,17,18,0.3605
+Robot 1,A,UCS,Yes,13,13,46,1.5628
+Robot 1,A,Greedy,Yes,17,17,19,1.7892
+Robot 1,A,A*,Yes,13,13,32,1.2300
 
-Robot 1,B,BFS,Yes,9,9,25,0.4624
-Robot 1,B,DFS,Yes,13,13,14,0.2334
-Robot 1,B,UCS,Yes,9,9,27,0.5054
-Robot 1,B,Greedy,Yes,11,11,12,0.2390
-Robot 1,B,A*,Yes,9,9,18,0.3891
+Robot 1,B,BFS,Yes,9,9,25,0.4920
+Robot 1,B,DFS,Yes,13,13,14,0.2453
+Robot 1,B,UCS,Yes,9,9,27,0.5075
+Robot 1,B,Greedy,Yes,11,11,12,0.3037
+Robot 1,B,A*,Yes,9,9,18,0.5068
 
-Robot 1,C,BFS,Yes,10,10,30,0.5408
-Robot 1,C,DFS,Yes,14,14,45,0.7763
-Robot 1,C,UCS,Yes,10,10,32,0.6952
-Robot 1,C,Greedy,Yes,10,10,11,0.2384
-Robot 1,C,A*,Yes,10,10,11,0.2479
+Robot 1,C,BFS,Yes,10,10,30,0.5994
+Robot 1,C,DFS,Yes,14,14,45,1.0047
+Robot 1,C,UCS,Yes,10,10,32,0.6104
+Robot 1,C,Greedy,Yes,10,10,11,0.1985
+Robot 1,C,A*,Yes,10,10,11,0.1949
 
-Robot 1,D,BFS,No,0,inf,48,0.8918
-Robot 1,D,DFS,No,0,inf,48,0.8518
-Robot 1,D,UCS,No,0,inf,48,0.8759
-Robot 1,D,Greedy,No,0,inf,48,1.5172
-Robot 1,D,A*,No,0,inf,48,2.3582
+Robot 1,D,BFS,No,0,inf,48,0.8509
+Robot 1,D,DFS,No,0,inf,48,0.8826
+Robot 1,D,UCS,No,0,inf,48,1.7264
+Robot 1,D,Greedy,No,0,inf,48,1.1881
+Robot 1,D,A*,No,0,inf,48,1.6498
 
-Robot 2,A,BFS,Yes,9,9,34,0.8599
-Robot 2,A,DFS,Yes,9,9,10,0.1526
-Robot 2,A,UCS,Yes,9,9,36,0.6823
-Robot 2,A,Greedy,Yes,9,9,12,0.2178
-Robot 2,A,A*,Yes,9,9,15,0.2883
+Robot 2,A,BFS,Yes,9,9,34,1.7604
+Robot 2,A,DFS,Yes,9,9,10,0.4808
+Robot 2,A,UCS,Yes,9,9,36,2.9815
+Robot 2,A,Greedy,Yes,9,9,12,1.0912
+Robot 2,A,A*,Yes,9,9,15,0.6877
 
-Robot 2,B,BFS,Yes,7,7,24,0.4907
-Robot 2,B,DFS,Yes,11,11,15,0.2829
-Robot 2,B,UCS,Yes,7,7,27,0.6985
-Robot 2,B,Greedy,Yes,9,9,10,0.3154
-Robot 2,B,A*,Yes,7,7,15,0.4185
+Robot 2,B,BFS,Yes,7,7,24,1.0445
+Robot 2,B,DFS,Yes,11,11,15,0.4638
+Robot 2,B,UCS,Yes,7,7,27,1.1912
+Robot 2,B,Greedy,Yes,9,9,10,0.5691
+Robot 2,B,A*,Yes,7,7,15,0.7099
 
-Robot 2,C,BFS,Yes,12,12,43,1.0473
-Robot 2,C,DFS,Yes,18,18,23,0.3907
-Robot 2,C,UCS,Yes,12,12,48,0.9797
-Robot 2,C,Greedy,Yes,12,12,13,0.4444
-Robot 2,C,A*,Yes,12,12,33,0.9791
+Robot 2,C,BFS,Yes,12,12,43,1.8283
+Robot 2,C,DFS,Yes,18,18,23,0.8226
+Robot 2,C,UCS,Yes,12,12,48,4.7085
+Robot 2,C,Greedy,Yes,12,12,13,1.1094
+Robot 2,C,A*,Yes,12,12,33,2.2202
 
-Robot 2,D,BFS,No,0,inf,48,0.8632
-Robot 2,D,DFS,No,0,inf,48,0.8210
-Robot 2,D,UCS,No,0,inf,48,0.8726
-Robot 2,D,Greedy,No,0,inf,48,1.5481
-Robot 2,D,A*,No,0,inf,48,5.2197
+Robot 2,D,BFS,No,0,inf,48,1.9775
+Robot 2,D,DFS,No,0,inf,48,2.3120
+Robot 2,D,UCS,No,0,inf,48,1.5042
+Robot 2,D,Greedy,No,0,inf,48,1.2854
+Robot 2,D,A*,No,0,inf,48,0.9821
 
