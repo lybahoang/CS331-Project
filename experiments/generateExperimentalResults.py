@@ -50,3 +50,15 @@ runTestCase(
     mapFile=ROOT / "map_presets/non_uni_cost_8x8.json",
     outputFile=HERE / "non_uni_cost_map_8x8_results.csv"
 )
+
+# Test case: uni_cost_10x10.json
+runTestCase(
+    mapFile=ROOT / "map_presets/uni_cost_10x10.json",
+    outputFile=HERE / "uni_cost_map_10x10_results.csv"
+)
+
+# Test case: non_uni_cost_10x10.json
+runTestCase(
+    mapFile=ROOT / "map_presets/non_uni_cost_10x10.json",
+    outputFile=HERE / "non_uni_cost_map_10x10_results.csv"
+)
