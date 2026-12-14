@@ -4,238 +4,237 @@ Robot 1,A,DFS,Yes,446,446,1795,2318.9589
 Robot 1,A,UCS,Yes,14,14,234,142.1105
 Robot 1,A,Greedy,Yes,18,18,21,21.5516
 Robot 1,A,A*,Yes,14,14,31,34.9788
-
+,,,,,,,
 Robot 1,B,BFS,Yes,47,47,1452,1139.6507
 Robot 1,B,DFS,Yes,177,177,215,139.4495
 Robot 1,B,UCS,Yes,47,47,1490,1621.1097
 Robot 1,B,Greedy,Yes,61,61,66,42.6331
 Robot 1,B,A*,Yes,47,47,205,133.9763
-
+,,,,,,,
 Robot 1,C,BFS,Yes,34,34,879,638.3808
 Robot 1,C,DFS,Yes,290,290,1045,718.1131
-Robot 1,C,UCS,Yes,34,34,907,527.9610
+Robot 1,C,UCS,Yes,34,34,907,527.961
 Robot 1,C,Greedy,Yes,42,42,47,35.5962
 Robot 1,C,A*,Yes,34,34,156,111.9012
-
+,,,,,,,
 Robot 1,D,BFS,Yes,32,32,790,468.8047
 Robot 1,D,DFS,Yes,154,154,164,70.9801
 Robot 1,D,UCS,Yes,32,32,824,361.6876
 Robot 1,D,Greedy,Yes,34,34,38,21.1594
 Robot 1,D,A*,Yes,32,32,130,69.4478
-
+,,,,,,,
 Robot 1,E,BFS,Yes,35,35,926,415.1998
 Robot 1,E,DFS,Yes,237,237,309,135.3594
 Robot 1,E,UCS,Yes,35,35,996,590.0204
 Robot 1,E,Greedy,Yes,37,37,42,28.0522
 Robot 1,E,A*,Yes,35,35,189,109.6697
-
+,,,,,,,
 Robot 1,F,BFS,Yes,23,23,471,228.8384
 Robot 1,F,DFS,Yes,485,485,952,497.0686
 Robot 1,F,UCS,Yes,23,23,522,366.0979
 Robot 1,F,Greedy,Yes,25,25,26,25.9408
 Robot 1,F,A*,Yes,23,23,65,38.0389
-
+,,,,,,,
 Robot 1,G,BFS,Yes,41,41,1199,537.1085
 Robot 1,G,DFS,Yes,243,243,315,184.5949
-Robot 1,G,UCS,Yes,41,41,1268,894.4080
-Robot 1,G,Greedy,Yes,43,43,48,66.5500
+Robot 1,G,UCS,Yes,41,41,1268,894.408
+Robot 1,G,Greedy,Yes,43,43,48,66.55
 Robot 1,G,A*,Yes,41,41,254,298.1578
-
+,,,,,,,
 Robot 1,H,BFS,Yes,40,40,1168,754.0161
-Robot 1,H,DFS,Yes,244,244,1371,662.4380
+Robot 1,H,DFS,Yes,244,244,1371,662.438
 Robot 1,H,UCS,Yes,40,40,1228,712.5586
 Robot 1,H,Greedy,Yes,50,50,66,33.0405
 Robot 1,H,A*,Yes,40,40,325,172.8431
-
+,,,,,,,
 Robot 2,A,BFS,Yes,22,22,527,251.9578
 Robot 2,A,DFS,Yes,394,394,774,531.3194
-Robot 2,A,UCS,Yes,22,22,572,352.3140
+Robot 2,A,UCS,Yes,22,22,572,352.314
 Robot 2,A,Greedy,Yes,22,22,24,12.5074
 Robot 2,A,A*,Yes,22,22,55,48.0392
-
+,,,,,,,
 Robot 2,B,BFS,Yes,43,43,1338,617.6716
 Robot 2,B,DFS,Yes,373,373,1838,1002.4102
 Robot 2,B,UCS,Yes,43,43,1392,810.7123
 Robot 2,B,Greedy,Yes,53,53,58,36.0214
 Robot 2,B,A*,Yes,43,43,227,137.0167
-
+,,,,,,,
 Robot 2,C,BFS,Yes,30,30,778,344.2184
 Robot 2,C,DFS,Yes,374,374,858,480.1995
 Robot 2,C,UCS,Yes,30,30,837,353.4855
 Robot 2,C,Greedy,Yes,34,34,39,18.4893
 Robot 2,C,A*,Yes,30,30,160,79.1451
-
+,,,,,,,
 Robot 2,D,BFS,Yes,30,30,807,378.2251
 Robot 2,D,DFS,Yes,44,44,51,22.0338
-Robot 2,D,UCS,Yes,30,30,847,358.4970
+Robot 2,D,UCS,Yes,30,30,847,358.497
 Robot 2,D,Greedy,Yes,32,32,35,21.1139
 Robot 2,D,A*,Yes,30,30,93,55.0499
-
+,,,,,,,
 Robot 2,E,BFS,Yes,17,17,319,136.6938
-Robot 2,E,DFS,Yes,469,469,976,476.6110
+Robot 2,E,DFS,Yes,469,469,976,476.611
 Robot 2,E,UCS,Yes,17,17,338,139.6134
 Robot 2,E,Greedy,Yes,19,19,22,12.9339
 Robot 2,E,A*,Yes,17,17,30,16.2858
-
+,,,,,,,
 Robot 2,F,BFS,Yes,5,5,21,9.5265
 Robot 2,F,DFS,Yes,629,629,1631,762.1835
 Robot 2,F,UCS,Yes,5,5,33,15.6499
 Robot 2,F,Greedy,Yes,5,5,7,3.8248
 Robot 2,F,A*,Yes,5,5,9,4.2011
-
+,,,,,,,
 Robot 2,G,BFS,Yes,23,23,553,233.0361
 Robot 2,G,DFS,Yes,463,463,970,509.7013
 Robot 2,G,UCS,Yes,23,23,579,249.2139
-Robot 2,G,Greedy,Yes,25,25,28,21.3080
+Robot 2,G,Greedy,Yes,25,25,28,21.308
 Robot 2,G,A*,Yes,23,23,36,68.1299
-
+,,,,,,,
 Robot 2,H,BFS,Yes,54,54,1746,720.8611
 Robot 2,H,DFS,Yes,340,340,415,213.0858
 Robot 2,H,UCS,Yes,54,54,1769,1074.3155
 Robot 2,H,Greedy,Yes,56,56,65,63.4576
 Robot 2,H,A*,Yes,54,54,488,303.2182
-
+,,,,,,,
 Robot 3,A,BFS,Yes,22,22,616,294.9951
 Robot 3,A,DFS,Yes,376,376,526,367.4629
 Robot 3,A,UCS,Yes,22,22,661,294.3255
 Robot 3,A,Greedy,Yes,26,26,31,15.1833
 Robot 3,A,A*,Yes,22,22,75,36.9406
-
+,,,,,,,
 Robot 3,B,BFS,Yes,23,23,642,283.9125
 Robot 3,B,DFS,Yes,491,491,678,301.8012
 Robot 3,B,UCS,Yes,23,23,691,401.0146
 Robot 3,B,Greedy,Yes,27,27,28,18.9458
 Robot 3,B,A*,Yes,23,23,126,72.4518
-
-Robot 3,C,BFS,Yes,14,14,224,98.2620
+,,,,,,,
+Robot 3,C,BFS,Yes,14,14,224,98.262
 Robot 3,C,DFS,Yes,618,618,1526,662.4801
 Robot 3,C,UCS,Yes,14,14,287,138.8091
 Robot 3,C,Greedy,Yes,14,14,15,11.7889
 Robot 3,C,A*,Yes,14,14,32,26.4058
-
+,,,,,,,
 Robot 3,D,BFS,Yes,12,12,160,76.2753
 Robot 3,D,DFS,Yes,468,468,627,256.5688
 Robot 3,D,UCS,Yes,12,12,195,96.3262
 Robot 3,D,Greedy,Yes,12,12,13,6.8597
 Robot 3,D,A*,Yes,12,12,28,14.5647
-
-Robot 3,E,BFS,Yes,27,27,840,582.4990
-Robot 3,E,DFS,Yes,565,565,790,347.1190
+,,,,,,,
+Robot 3,E,BFS,Yes,27,27,840,582.499
+Robot 3,E,DFS,Yes,565,565,790,347.119
 Robot 3,E,UCS,Yes,27,27,893,453.6324
 Robot 3,E,Greedy,Yes,27,27,28,15.3351
 Robot 3,E,A*,Yes,27,27,117,71.3605
-
+,,,,,,,
 Robot 3,F,BFS,Yes,47,47,1783,1009.9008
 Robot 3,F,DFS,Yes,813,813,1433,809.7057
 Robot 3,F,UCS,Yes,47,47,1823,834.9825
 Robot 3,F,Greedy,Yes,57,57,64,34.4247
 Robot 3,F,A*,Yes,47,47,329,184.8085
-
+,,,,,,,
 Robot 3,G,BFS,Yes,21,21,531,244.2148
 Robot 3,G,DFS,Yes,571,571,796,318.5069
 Robot 3,G,UCS,Yes,21,21,604,289.7807
 Robot 3,G,Greedy,Yes,21,21,22,13.2634
 Robot 3,G,A*,Yes,21,21,44,23.9114
-
+,,,,,,,
 Robot 3,H,BFS,Yes,20,20,502,214.3241
 Robot 3,H,DFS,Yes,98,98,1951,914.6035
 Robot 3,H,UCS,Yes,20,20,573,283.8226
 Robot 3,H,Greedy,Yes,20,20,23,12.0227
 Robot 3,H,A*,Yes,20,20,61,29.7866
-
+,,,,,,,
 Robot 4,A,BFS,Yes,55,55,1349,693.2532
 Robot 4,A,DFS,Yes,479,479,881,395.4303
 Robot 4,A,UCS,Yes,55,55,1378,831.4753
 Robot 4,A,Greedy,Yes,61,61,67,48.1158
 Robot 4,A,A*,Yes,55,55,336,213.8697
-
+,,,,,,,
 Robot 4,B,BFS,Yes,22,22,247,337.9495
 Robot 4,B,DFS,Yes,458,458,1041,551.6127
 Robot 4,B,UCS,Yes,22,22,275,129.1746
 Robot 4,B,Greedy,Yes,22,22,23,17.3202
 Robot 4,B,A*,Yes,22,22,47,27.9879
-
+,,,,,,,
 Robot 4,C,BFS,Yes,35,35,594,446.3063
 Robot 4,C,DFS,Yes,459,459,965,479.4132
-Robot 4,C,UCS,Yes,35,35,626,353.8930
+Robot 4,C,UCS,Yes,35,35,626,353.893
 Robot 4,C,Greedy,Yes,39,39,43,26.5771
 Robot 4,C,A*,Yes,35,35,140,94.1882
-
+,,,,,,,
 Robot 4,D,BFS,Yes,37,37,661,327.4779
 Robot 4,D,DFS,Yes,129,129,158,86.0628
 Robot 4,D,UCS,Yes,37,37,669,404.1479
 Robot 4,D,Greedy,Yes,37,37,39,126.9514
 Robot 4,D,A*,Yes,37,37,167,275.2896
-
-Robot 4,E,BFS,Yes,36,36,604,320.5480
+,,,,,,,
+Robot 4,E,BFS,Yes,36,36,604,320.548
 Robot 4,E,DFS,Yes,390,390,1393,723.2591
 Robot 4,E,UCS,Yes,36,36,648,282.4555
 Robot 4,E,Greedy,Yes,40,40,45,22.6643
 Robot 4,E,A*,Yes,36,36,237,119.3168
-
+,,,,,,,
 Robot 4,F,BFS,Yes,50,50,1126,579.1998
 Robot 4,F,DFS,Yes,552,552,1662,701.1538
 Robot 4,F,UCS,Yes,50,50,1172,537.9871
 Robot 4,F,Greedy,Yes,62,62,71,39.4772
 Robot 4,F,A*,Yes,50,50,217,127.7834
-
-Robot 4,G,BFS,Yes,30,30,419,215.1970
+,,,,,,,
+Robot 4,G,BFS,Yes,30,30,419,215.197
 Robot 4,G,DFS,Yes,396,396,1399,566.8135
 Robot 4,G,UCS,Yes,30,30,467,190.3004
 Robot 4,G,Greedy,Yes,34,34,39,20.0763
 Robot 4,G,A*,Yes,30,30,190,120.9938
-
+,,,,,,,
 Robot 4,H,BFS,Yes,63,63,1610,706.6835
 Robot 4,H,DFS,Yes,425,425,522,244.7422
-Robot 4,H,UCS,Yes,63,63,1649,704.9820
+Robot 4,H,UCS,Yes,63,63,1649,704.982
 Robot 4,H,Greedy,Yes,63,63,67,37.8277
 Robot 4,H,A*,Yes,63,63,442,237.2127
-
+,,,,,,,
 Robot 5,A,BFS,Yes,36,36,824,464.1606
 Robot 5,A,DFS,Yes,468,468,785,387.8569
 Robot 5,A,UCS,Yes,36,36,902,547.1377
 Robot 5,A,Greedy,Yes,36,36,39,21.6805
 Robot 5,A,A*,Yes,36,36,119,71.3631
-
+,,,,,,,
 Robot 5,B,BFS,Yes,29,29,616,309.2438
 Robot 5,B,DFS,Yes,185,185,1954,1038.3812
 Robot 5,B,UCS,Yes,29,29,643,583.4288
 Robot 5,B,Greedy,Yes,35,35,38,31.2872
 Robot 5,B,A*,Yes,29,29,114,107.2404
-
+,,,,,,,
 Robot 5,C,BFS,Yes,32,32,694,430.4746
 Robot 5,C,DFS,Yes,450,450,1784,1132.5797
 Robot 5,C,UCS,Yes,32,32,728,996.4722
 Robot 5,C,Greedy,Yes,34,34,36,42.3859
 Robot 5,C,A*,Yes,32,32,180,164.4502
-
+,,,,,,,
 Robot 5,D,BFS,Yes,30,30,628,1023.0794
 Robot 5,D,DFS,Yes,162,162,190,444.0111
 Robot 5,D,UCS,Yes,30,30,650,1055.6556
 Robot 5,D,Greedy,Yes,32,32,34,68.8388
 Robot 5,D,A*,Yes,30,30,165,289.5555
-
+,,,,,,,
 Robot 5,E,BFS,Yes,45,45,1224,1316.0391
 Robot 5,E,DFS,Yes,397,397,1048,924.5866
 Robot 5,E,UCS,Yes,45,45,1281,671.4933
 Robot 5,E,Greedy,Yes,53,53,61,185.8852
 Robot 5,E,A*,Yes,45,45,344,281.7797
-
+,,,,,,,
 Robot 5,F,BFS,Yes,63,63,1803,1135.0929
-Robot 5,F,DFS,Yes,645,645,1691,794.1510
+Robot 5,F,DFS,Yes,645,645,1691,794.151
 Robot 5,F,UCS,Yes,63,63,1821,1995.7587
 Robot 5,F,Greedy,Yes,65,65,70,53.5659
 Robot 5,F,A*,Yes,63,63,329,453.8981
-
+,,,,,,,
 Robot 5,G,BFS,Yes,39,39,966,698.4639
 Robot 5,G,DFS,Yes,403,403,1054,562.8897
 Robot 5,G,UCS,Yes,39,39,1009,559.7967
 Robot 5,G,Greedy,Yes,43,43,48,26.2149
 Robot 5,G,A*,Yes,39,39,215,137.6338
-
+,,,,,,,
 Robot 5,H,BFS,Yes,14,14,181,111.1583
 Robot 5,H,DFS,Yes,372,372,463,294.3026
 Robot 5,H,UCS,Yes,14,14,206,91.9213
 Robot 5,H,Greedy,Yes,14,14,15,9.2605
 Robot 5,H,A*,Yes,14,14,41,24.4961
-

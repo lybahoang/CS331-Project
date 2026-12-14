@@ -10,7 +10,6 @@ class CSP:
                  variables : list[Variable],
                  domains : dict[Variable, list[DomainValue]],
                  constraints : list[Constraint]):
-        random.shuffle(variables)
         self.variables = variables
         self.constraints = constraints
         self.domains = domains

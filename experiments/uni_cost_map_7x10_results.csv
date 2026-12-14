@@ -4,46 +4,45 @@ Robot 1,A,DFS,Yes,31,31,36,0.2226
 Robot 1,A,UCS,Yes,15,15,39,0.2415
 Robot 1,A,Greedy,Yes,15,15,17,0.1118
 Robot 1,A,A*,Yes,15,15,28,0.1957
-
+,,,,,,,
 Robot 1,B,BFS,Yes,10,10,22,0.1264
 Robot 1,B,DFS,Yes,10,10,45,0.2799
 Robot 1,B,UCS,Yes,10,10,27,0.1554
-Robot 1,B,Greedy,Yes,10,10,11,0.0700
+Robot 1,B,Greedy,Yes,10,10,11,0.07
 Robot 1,B,A*,Yes,10,10,15,0.1009
-
+,,,,,,,
 Robot 1,C,BFS,Yes,14,14,35,0.1992
 Robot 1,C,DFS,Yes,32,32,33,0.1975
 Robot 1,C,UCS,Yes,14,14,38,0.2276
 Robot 1,C,Greedy,Yes,14,14,15,0.1003
 Robot 1,C,A*,Yes,14,14,26,0.1778
-
+,,,,,,,
 Robot 1,D,BFS,No,0,inf,45,0.2691
 Robot 1,D,DFS,No,0,inf,45,0.2709
 Robot 1,D,UCS,No,0,inf,45,0.2829
 Robot 1,D,Greedy,No,0,inf,45,0.3137
 Robot 1,D,A*,No,0,inf,45,0.3269
-
+,,,,,,,
 Robot 2,A,BFS,Yes,4,4,8,0.0531
 Robot 2,A,DFS,Yes,4,4,5,0.0273
 Robot 2,A,UCS,Yes,4,4,11,0.0711
 Robot 2,A,Greedy,Yes,4,4,5,0.0346
 Robot 2,A,A*,Yes,4,4,5,0.0344
-
+,,,,,,,
 Robot 2,B,BFS,Yes,9,9,24,0.1637
 Robot 2,B,DFS,Yes,25,25,45,0.4166
 Robot 2,B,UCS,Yes,9,9,28,0.1937
 Robot 2,B,Greedy,Yes,9,9,10,0.0674
 Robot 2,B,A*,Yes,9,9,10,0.0673
-
-Robot 2,C,BFS,Yes,1,1,1,0.0060
+,,,,,,,
+Robot 2,C,BFS,Yes,1,1,1,0.006
 Robot 2,C,DFS,Yes,21,21,26,0.1963
 Robot 2,C,UCS,Yes,1,1,2,0.0088
 Robot 2,C,Greedy,Yes,1,1,2,0.0105
 Robot 2,C,A*,Yes,1,1,2,0.0081
-
+,,,,,,,
 Robot 2,D,BFS,No,0,inf,45,0.2692
 Robot 2,D,DFS,No,0,inf,45,0.3561
 Robot 2,D,UCS,No,0,inf,45,0.6018
 Robot 2,D,Greedy,No,0,inf,45,0.6204
 Robot 2,D,A*,No,0,inf,45,0.6196
-
