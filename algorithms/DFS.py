@@ -7,30 +7,15 @@ from algorithms.HelperFunction import *
 from include.Problem import *
 
 
-def is_cycle(node):
-    """Ancestor path check: returns True if node's state already appears
-    on the path from its parent back to the root (i.e. a cycle)."""
-    state = node.currentState
-    ancestor = node.parent
-    while ancestor is not None:
-        if ancestor.currentState == state:
-            return True
-        ancestor = ancestor.parent
-    return False
-
-
 # Depth-first search
-def DFS(problem : Problem, details : bool = False, useReached : bool = True):
+def DFS(problem : Problem, details : bool = False):
     """
-        Depth-first search.
+        Depth-first search (graph search).
           - frontier is a LIFO stack: the deepest node is expanded first
           - late goal test: a node is tested when it is popped, not when generated
-          - useReached=False (tree-like search, as in the lecture notes, not used by the app):
-            cycles are detected by checking the node's ancestors only.
-            Memory is small, but when the goal is unreachable it enumerates
-            every simple path, which is exponential (hangs even on a 6x6 grid).
-          - useReached=True (graph search, the default used by the app): a state is never expanded twice,
-            so the search always terminates after at most rows*columns expansions.
+          - a reached set stores the states already expanded, so each state is
+            expanded at most once and the search always terminates after at
+            most rows*columns expansions (this also prevents cycles)
 
         Returns (goal node, expanded states), or (None, expanded states)
         if there is no solution.
@@ -43,7 +28,7 @@ def DFS(problem : Problem, details : bool = False, useReached : bool = True):
     # A list to store states in the order the algorithm expanded them
     expanded = []
 
-    # States already expanded (only used when useReached=True)
+    # A set to store states that have been expanded
     reached = set()
 
     if details:
@@ -51,10 +36,11 @@ def DFS(problem : Problem, details : bool = False, useReached : bool = True):
 
     while len(frontier) > 0:
         node = frontier.pop()                   # take the deepest node
-        if useReached:
-            if node.currentState in reached:    # already expanded via another path
-                continue
-            reached.add(node.currentState)
+
+        # Skip a state that was already expanded via another path
+        if node.currentState in reached:
+            continue
+        reached.add(node.currentState)
         expanded.append(node.currentState)
 
         if details:
@@ -65,14 +51,10 @@ def DFS(problem : Problem, details : bool = False, useReached : bool = True):
 
         # Expanding the node
         for childNode in expand(problem, node):
-            if useReached:
-                skip = childNode.currentState in reached    # expanded before
-            else:
-                skip = is_cycle(childNode)                  # on its own path
-            if skip:
+            if childNode.currentState in reached:   # expanded before
                 if details:
                     print(f"   * {childNode.action} - {childNode.currentState}: "
-                          f"{'already expanded' if useReached else 'cycle'}, skipped")
+                          f"already expanded, skipped")
                 continue
             if details:
                 print(f"   * {childNode.action} - {childNode.currentState}: "
