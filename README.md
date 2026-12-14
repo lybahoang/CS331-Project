@@ -1,6 +1,5 @@
 # How to run the simulator: python Simulator.py
-
-# Class: CS 331 Friday Morning
+# Class: CS 331 Friday Afternoon
 # Team members: Group 1
 1. Tran Thanh Dat
 2. Ly Ba Hoang
