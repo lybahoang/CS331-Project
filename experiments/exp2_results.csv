@@ -1,0 +1,19 @@
+Test case,Method,Status,Calls,Backtracks,Runtime (ms)
+TC1_5x5_feasible,Backtracking,Feasible,5,3,0.1137
+TC1_5x5_feasible,Backtracking + MRV,Feasible,5,3,1.1564
+TC1_5x5_feasible,Backtracking + MRV + FC,Feasible,5,0,0.2614
+TC2_5x5_infeasible,Backtracking,Infeasible,3,2,0.0217
+TC2_5x5_infeasible,Backtracking + MRV,Infeasible,1,0,0.0386
+TC2_5x5_infeasible,Backtracking + MRV + FC,Infeasible,1,0,0.0539
+TC3_20x20_feasible,Backtracking,Feasible,21,124,1.0921
+TC3_20x20_feasible,Backtracking + MRV,Feasible,7,10,3.6995
+TC3_20x20_feasible,Backtracking + MRV + FC,Feasible,7,0,1.3784
+TC4_20x20_infeasible,Backtracking,Infeasible,9,64,0.4653
+TC4_20x20_infeasible,Backtracking + MRV,Infeasible,9,64,1.8691
+TC4_20x20_infeasible,Backtracking + MRV + FC,Infeasible,3,8,0.4303
+TC5_40x40_feasible,Backtracking,Feasible,23,132,1.7048
+TC5_40x40_feasible,Backtracking + MRV,Feasible,17,139,17.6706
+TC5_40x40_feasible,Backtracking + MRV + FC,Feasible,10,8,2.1418
+TC6_40x40_infeasible,Backtracking,Infeasible,144,2103,19.1746
+TC6_40x40_infeasible,Backtracking + MRV,Infeasible,52,791,36.9326
+TC6_40x40_infeasible,Backtracking + MRV + FC,Infeasible,15,51,4.3069

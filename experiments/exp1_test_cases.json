@@ -1,0 +1,50 @@
+{
+    "TC1_7x10_non_uniform_cost": {
+        "map_file": "non_uni_cost_7x10.json"
+    },
+
+
+    "TC2_7x10_uniform_cost": {
+        "map_file": "uni_cost_7x10.json"
+    },
+
+
+    "TC3_8x8_non_uniform_cost": {
+        "map_file": "non_uni_cost_8x8.json"
+    },
+
+
+    "TC4_8x8_uniform_cost": {
+        "map_file": "uni_cost_8x8.json"
+    },
+
+
+    "TC5_10x10_non_uniform_cost": {
+        "map_file": "non_uni_cost_10x10.json"
+    },
+
+
+    "TC6_10x10_uniform_cost": {
+        "map_file": "uni_cost_10x10.json"
+    },
+
+
+    "TC7_40x40_non_uniform_cost": {
+        "map_file": "non_uni_cost_40x40.json"
+    },
+
+
+    "TC8_40x40_uniform_cost": {
+        "map_file": "uni_cost_40x40.json"
+    },
+
+
+    "TC9_50x50_non_uniform_cost": {
+        "map_file": "non_uni_cost_50x50.json"
+    },
+
+
+    "TC10_50x50_uniform_cost": {
+        "map_file": "uni_cost_50x50.json"
+    }
+}
