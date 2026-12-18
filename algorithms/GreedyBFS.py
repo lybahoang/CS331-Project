@@ -5,9 +5,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # thư mục gốc
 from heapq import heappop, heappush
 from itertools import count
 
+from include1.Node import Node
 from algorithms.AStar import heuristic_function
 from algorithms.HelperFunction import expand
-from include.Node import Node
 
 
 def GREEDY_BEST_FIRST_SEARCH(problem, heuristic=heuristic_function, details=False):

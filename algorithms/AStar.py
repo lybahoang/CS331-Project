@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # thư mục gốc của project
 
-from include.Node import Node
+from include1.Node import Node
 from algorithms.HelperFunction import *
 import heapq
 

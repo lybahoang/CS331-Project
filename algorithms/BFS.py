@@ -2,9 +2,9 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # thư mục gốc của project
 
-from include.Node import Node
+from include1.Node import Node
+from include1.Problem import *
 from algorithms.HelperFunction import *
-from include.Problem import *
 from collections import deque
 
 # Pseudocode (BFS with early goal test)
