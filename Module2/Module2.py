@@ -1,11 +1,13 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from Module2.Module2UI import Module2UI
-from include.PathPlanner import *
 from Module1.Module1 import Module1Controller
-from include2.TaskScheduler import *
-import random
+from include1.PathPlanner import *
+from include1.Map import Map
+from include2.TaskScheduler import TaskScheduler
+from include2.SchedulingResult import SchedulingResult
 
 class Module2Controller:
     def __init__(self):

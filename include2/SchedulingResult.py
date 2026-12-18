@@ -3,7 +3,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # thư mục gốc của project
 
 from include2.Type import *
-from include.Slot import *
 
 type RoundTripCost = float
 class SchedulingResult:

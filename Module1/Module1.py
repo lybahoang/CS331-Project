@@ -3,7 +3,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from Module1.Module1UI import *
-from include.PathPlanner import *
+from include1.PathPlanner import *
 
 class Module1Controller:
     def __init__(self):
