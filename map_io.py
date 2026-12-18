@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from include.Map import *                 # chỉnh theo tên file chứa class Map của bạn
+from include1.Map import Map
 
 MAP_DIR = "map_presets"
 SIZES = [5, 10, 15, 20, 30]
