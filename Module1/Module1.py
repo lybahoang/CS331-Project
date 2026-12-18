@@ -7,18 +7,19 @@ from include.PathPlanner import *
 
 class Module1Controller:
     def __init__(self):
-        self.pathPlanner : PathPlanner = None
-        self.lastConfig = None
+        self.pathPlanner: PathPlanner = None
+        self.lastConfig: Map = None
 
-    def on_submit1(self, map, selection) -> Result:
-        currentConfig = map
+    def on_submit1(self, map: Map, selection: Selection) -> Result:
+        currentConfig: Map = map
+
         # If pathPlanner is None or the map has been changed, rebuild the PathPlanner
         if self.pathPlanner is None or self.lastConfig != currentConfig:
             self.pathPlanner = self._build_path_planner(map)
             self.lastConfig = currentConfig
 
         # Print the map and selection on the terminal
-        print("------")
+        print("\n---------")
         self._print_path_planner_state()
         print(selection)
         print()
@@ -39,7 +40,7 @@ class Module1Controller:
 
     
     def _print_path_planner_state(self):
-        print("- Map")
+        print("Map")
         print("Size:", self.pathPlanner.map.size())
         print("Robots:", self.pathPlanner.map.robotPositions)
         print("Goals:", self.pathPlanner.map.pickupPositions)

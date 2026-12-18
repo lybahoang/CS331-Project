@@ -23,24 +23,27 @@ class Module2Controller:
         currentConfig = (map, slots, unaryConstraints, binaryConstraints)
         if self.scheduler is None or currentConfig != self.lastConfig:
             self.scheduler = self._build_scheduler(
-                map, slots, unaryConstraints, binaryConstraints, details)
+                map, slots, unaryConstraints, binaryConstraints)
             self.lastConfig = currentConfig
-        self.scheduler.details = details
 
-        print("----")
+        # Display the csp problem to the terminal for demonstration
+        print("\n--------")
         self._print_csp_state()
         print("Algorithm:", algorithm)
         print()
-        
-        schedulingResult = self.scheduler.schedule(algorithm)
+
+        # Run the scheduling algorithm
+        schedulingResult = self.scheduler.schedule(algorithm, details)
+
+        # Return the scheduling result
         return schedulingResult
+    
 
     def _build_scheduler(self,
                          map     : Map,
                          slots   : dict[SlotNumber, SlotDuration],
                          unaryConstraints    : dict[str, dict[any, list]],
-                         binaryConstraints   : dict[str, list[tuple]],
-                         details    : bool) -> TaskScheduler:
+                         binaryConstraints   : dict[str, list[tuple]]) -> TaskScheduler:
         robotsAbilities = PathPlanner(map).computePaths()
         return TaskScheduler(
             list(map.pickupPositions.keys()),
@@ -48,14 +51,13 @@ class Module2Controller:
             list(map.robotPositions.keys()),
             robotsAbilities,
             unaryConstraints,
-            binaryConstraints,
-            details
+            binaryConstraints
         )
         
     def _print_csp_state(self) -> None:
         if self.scheduler is None: return
 
-        # Display robots' abilities to the terminal
+        # Display the abilities of robots to the terminal
         previousRobot = None
         for (robot, task), roundTripCost in self.scheduler.robotsAbilities.items():
             if previousRobot is not None and robot != previousRobot: print()

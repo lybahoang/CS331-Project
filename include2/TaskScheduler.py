@@ -24,8 +24,7 @@ class TaskScheduler:
                  robots : list[RobotNumber],
                  robotsAbilities : dict[tuple[RobotNumber, TaskName], float],
                  rawUnaryConstraints  : dict[str, dict[any, list]],
-                 rawBinaryConstraints : dict[str, list[tuple[TaskName, TaskName]]],
-                 details=False):
+                 rawBinaryConstraints : dict[str, list[tuple[TaskName, TaskName]]]):
         self.tasks = tasks
         self.slots = slots
         self.robots = robots
@@ -34,13 +33,12 @@ class TaskScheduler:
         self.rawBinaryConstraints = rawBinaryConstraints
         self.csp = CSP(
             tasks,
-            domains=self.__buildInitialDomain(),
-            constraints=self.__buildConstraints())
+            domains=self._buildInitialDomain(),
+            constraints=self._buildConstraints())
         nodeConsistency(self.csp)
-        self.details = details
 
 
-    def __buildConstraints(self) -> set[Constraint]:
+    def _buildConstraints(self) -> set[Constraint]:
         constraints : list[Constraint] = []
 
         # Initiate UnaryConstraint objects
@@ -90,7 +88,7 @@ class TaskScheduler:
         return constraints
 
 
-    def __buildInitialDomain(self) -> dict[Variable, list[DomainValue]]:
+    def _buildInitialDomain(self) -> dict[Variable, list[DomainValue]]:
             domains = {}
     
             for task in self.tasks:
@@ -109,7 +107,7 @@ class TaskScheduler:
             random.shuffle(domainValues)  # shuffle the domain for more scheduling results.
 
 
-    def schedule(self, algorithm : str) -> SchedulingResult:
+    def schedule(self, algorithm: str, details: bool = False) -> SchedulingResult:
         IMPLEMENTED_ALGORITHMS = {
             "Backtracking" : BACKTRACKING,
             "Backtracking + MRV" : BACKTRACKING_MRV,
@@ -120,7 +118,7 @@ class TaskScheduler:
         chosenSchedulingAlgorithm = IMPLEMENTED_ALGORITHMS.get(algorithm)
         if chosenSchedulingAlgorithm is None: return None
         start = time.perf_counter()
-        solution, numBacktracks, numRecursiveCalls = chosenSchedulingAlgorithm(self.csp, self.details)
+        solution, numBacktracks, numRecursiveCalls = chosenSchedulingAlgorithm(self.csp, details)
         end = time.perf_counter()
 
         # Return a SchedulingResult object
