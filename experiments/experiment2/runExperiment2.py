@@ -1,6 +1,6 @@
-import sys, json, time
+import sys, json
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # thư mục gốc của project
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # thư mục gốc của project
 
 from include2.TaskScheduler import TaskScheduler
 from include2.Constraint import *
@@ -9,6 +9,7 @@ from algorithms.Backtracking import *
 from algorithms.BacktrackingMRV import *
 from algorithms.BacktrackingMRVFC import *
 from map_io import load_map
+import math
 
 
 # IMPLEMENTED_ALGORITHMS = {
@@ -159,13 +160,13 @@ from map_io import load_map
 
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 TEST_CASES = json.load(open(Path(__file__).resolve().parent / "exp2_test_cases.json"))
 ALGOS = ["Backtracking", "Backtracking + MRV", "Backtracking + MRV + FC"]
-REPS = 100                     # lặp để lấy runtime trung bình (calls/backtracks không đổi)
+REPS = 50                     # lặp để lấy runtime trung bình (calls/backtracks không đổi)
 
 with open(Path(__file__).resolve().parent / "exp2_results.csv", "w", encoding="utf-8") as out:
-    out.write("Test case,Method,Status,Calls,Backtracks,Runtime (ms)\n")
+    out.write("Test case,Method,Status,Calls,Backtracks,Runtime (ms),SNC\n")
     for name, test in TEST_CASES.items():
         map = load_map(ROOT / "map_presets" / "module2_test_cases_maps" / test["map_file"])
         abilities = PathPlanner(map).computePaths()          # round-trip from A*
@@ -175,18 +176,26 @@ with open(Path(__file__).resolve().parent / "exp2_results.csv", "w", encoding="u
         binary = {"before": [tuple(x) for x in test["before"]],
                   "same": [tuple(x) for x in test["same"]],
                   "before_or_same": [tuple(x) for x in test["before_or_same"]]}
+        taskScheduler = TaskScheduler(
+                            list(map.pickupPositions.keys()),
+                            slots,
+                            list(map.robotPositions.keys()),
+                            abilities,
+                            unary,
+                            binary)
+        
+        snc = math.prod(
+            len(domain)
+            for domain in taskScheduler.csp.domains.values()
+        )
+
         for algo in ALGOS:
             times = []
             for _ in range(REPS):
-                taskScheduler = TaskScheduler(
-                                    list(map.pickupPositions.keys()),
-                                    slots,
-                                    list(map.robotPositions.keys()),
-                                    abilities,
-                                    unary,
-                                    binary)
                 result = taskScheduler.schedule(algo)
                 times.append(result.runtime)
+
             out.write(f"{name},{algo},{'Feasible' if result.feasible else 'Infeasible'},"
-                      f"{result.numRecursiveCalls},{result.numBacktracks},{sum(times)/len(times):.4f}\n")
-print("Done -> experiments/exp2_results.csv")
+                      f"{result.numRecursiveCalls},{result.numBacktracks},{sum(times)/len(times):.4f},"
+                      f"{snc}\n")
+print("Done -> experiment2/exp2_results.csv")

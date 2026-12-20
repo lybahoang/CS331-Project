@@ -1,0 +1,26 @@
+Test case,Robot,Goal,Algorithm,Path Found,Moves,Oneway Cost (min),Expanded,Runtime (ms)
+TC1_7x10_non_uniform_cost,Robot 1,D,BFS,No,0,inf,45,0.7649
+TC1_7x10_non_uniform_cost,Robot 1,D,DFS,No,0,inf,45,0.8993
+TC1_7x10_non_uniform_cost,Robot 1,D,UCS,No,0,inf,45,0.9021
+TC1_7x10_non_uniform_cost,Robot 1,D,Greedy,No,0,inf,45,1.2577
+TC1_7x10_non_uniform_cost,Robot 1,D,A*,No,0,inf,45,0.9342
+TC3_8x8_non_uniform_cost,Robot 1,A,BFS,No,0,inf,47,1.2228
+TC3_8x8_non_uniform_cost,Robot 1,A,DFS,No,0,inf,47,1.0605
+TC3_8x8_non_uniform_cost,Robot 1,A,UCS,No,0,inf,47,0.8794
+TC3_8x8_non_uniform_cost,Robot 1,A,Greedy,No,0,inf,47,1.2507
+TC3_8x8_non_uniform_cost,Robot 1,A,A*,No,0,inf,49,1.1483
+TC5_10x10_non_uniform_cost,Robot 1,D,BFS,No,0,inf,74,1.8163
+TC5_10x10_non_uniform_cost,Robot 1,D,DFS,No,0,inf,74,1.8680
+TC5_10x10_non_uniform_cost,Robot 1,D,UCS,No,0,inf,74,2.2675
+TC5_10x10_non_uniform_cost,Robot 1,D,Greedy,No,0,inf,74,2.9550
+TC5_10x10_non_uniform_cost,Robot 1,D,A*,No,0,inf,75,3.2668
+TC7_40x40_non_uniform_cost,Robot 2,D,BFS,No,0,inf,1427,219.5155
+TC7_40x40_non_uniform_cost,Robot 2,D,DFS,No,0,inf,1427,236.8155
+TC7_40x40_non_uniform_cost,Robot 2,D,UCS,No,0,inf,1427,237.1253
+TC7_40x40_non_uniform_cost,Robot 2,D,Greedy,No,0,inf,1427,312.4109
+TC7_40x40_non_uniform_cost,Robot 2,D,A*,No,0,inf,1427,325.9413
+TC9_50x50_non_uniform_cost,Robot 2,H,BFS,No,0,inf,1964,773.9300
+TC9_50x50_non_uniform_cost,Robot 2,H,DFS,No,0,inf,1964,781.8980
+TC9_50x50_non_uniform_cost,Robot 2,H,UCS,No,0,inf,1964,846.5504
+TC9_50x50_non_uniform_cost,Robot 2,H,Greedy,No,0,inf,1964,1113.9043
+TC9_50x50_non_uniform_cost,Robot 2,H,A*,No,0,inf,2031,1554.2915

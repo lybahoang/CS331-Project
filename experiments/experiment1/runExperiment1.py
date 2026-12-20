@@ -1,6 +1,6 @@
-import sys, json, time
+import sys, json
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # thư mục gốc của project
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from map_io import *
 from include1.PathPlanner import *
@@ -10,10 +10,10 @@ from map_io import *
 
 # HERE = Path(__file__).resolve().parent   # experiments/
 # ROOT = HERE.parent                       # project root
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 TEST_CASES = json.load(open(Path(__file__).resolve().parent / "exp1_test_cases.json"))
 ALGOS = ["BFS", "DFS", "UCS", "Greedy", "A*"]
-REPS = 50      # repeat measuring runtime 100 times and get the average
+REPS = 10      # repeat measuring runtime 10 times and get the average
 
 
 with open(Path(__file__).resolve().parent / "exp1_results.csv", "w", encoding="utf-8") as out:
@@ -28,7 +28,7 @@ with open(Path(__file__).resolve().parent / "exp1_results.csv", "w", encoding="u
             for goal in goals:
                 for algorithm in ALGOS:
                     runtimes = []
-                    for _ in range(REPS):
+                    for _ in range(REPS):   # record the runtime ten times
                         result = pathPlanner.runSearch(algorithm, robot, goal)
                         runtimes.append(result.time_ms)
                     out.write(
@@ -37,9 +37,9 @@ with open(Path(__file__).resolve().parent / "exp1_results.csv", "w", encoding="u
                         f"{len(result.moves)},"
                         f"{result.onewayCost},"
                         f"{len(result.expanded)},"
-                        f"{result.time_ms:.4f}\n"
+                        f"{sum(runtimes)/len(runtimes):.4f}\n"
                     )
-print("Done -> experiments/exp1_results.csv")
+print("Done -> experiment1/exp1_results.csv")
 
 
 
