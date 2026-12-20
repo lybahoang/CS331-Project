@@ -36,6 +36,10 @@ def A_STAR_SEARCH(problem, heuristic=heuristic_function, details=False):
 
     while len(frontier) > 0:
         _, node = heapq.heappop(frontier)
+
+        # Skip oudated entries
+        if node.pathCost > best[node.currentState].pathCost:
+            continue
         expanded.append(node.currentState)
 
         if details:

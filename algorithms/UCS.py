@@ -35,12 +35,14 @@ def UCS(problem, details=False):
         # get node with the lowest path cost
         cost, node = heapq.heappop(frontier)
 
+        # Skip outdated nodes.
+        if cost > best[node.currentState].pathCost:
+            continue
+        expanded.append(node.currentState)
+
         # check if the node is the goal
         if problem.isGoal(node.currentState):
-            expanded.append(node.currentState)
             return node, expanded
-
-        expanded.append(node.currentState)
 
         if details:
             print(f"Choose: {node.currentState}, generating")
