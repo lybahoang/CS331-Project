@@ -6,7 +6,7 @@ sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 from include1.Map import Map
 
-MAP_DIR = "map_presets"
+MAP_DIR = str(Path(__file__).resolve().parent)
 SIZES = [5, 10, 15, 20, 30]
 PRESETS_PER_SIZE = 5
 # size -> (số robot, số pickup); chỉnh tuỳ ý

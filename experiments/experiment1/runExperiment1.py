@@ -2,11 +2,11 @@ import sys, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from map_io import *
+from map_presets.map_io import *
 from include1.PathPlanner import *
 from include1.Result import *
 
-from map_io import *
+from map_presets.map_io import *
 
 # HERE = Path(__file__).resolve().parent   # experiments/
 # ROOT = HERE.parent                       # project root

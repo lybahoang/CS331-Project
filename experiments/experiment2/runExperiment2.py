@@ -8,7 +8,7 @@ from include1.PathPlanner import PathPlanner
 from algorithms.Backtracking import *
 from algorithms.BacktrackingMRV import *
 from algorithms.BacktrackingMRVFC import *
-from map_io import load_map
+from map_presets.map_io import load_map
 import math
 
 

@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import math
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
-import map_io as map_io
+import map_presets.map_io as map_io
 from include1.Map import Map
 from include1.Selection import Selection
 from include1.Result import Result
