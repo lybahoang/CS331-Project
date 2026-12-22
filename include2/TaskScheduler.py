@@ -10,6 +10,7 @@ from algorithms.BacktrackingMRV import *
 from algorithms.BacktrackingMRVFC import *
 from include2.SchedulingResult import *
 import time, random
+from itertools import combinations
 
 SLOT_SPECIFIC = "slot_specific"
 ROBOT_SPECIFIC = "robot_specific"
@@ -38,10 +39,9 @@ class TaskScheduler:
         nodeConsistency(self.csp)
 
 
-    def _buildConstraints(self) -> set[Constraint]:
+    def _buildUnaryConstraints(self):
         constraints : list[Constraint] = []
 
-        # Initiate UnaryConstraint objects
         for unaryConstraintType, constraint in self.rawUnaryConstraints.items():
             if unaryConstraintType == SLOT_SPECIFIC:    # Slot specific constraints
                 for task, values in constraint.items():
@@ -55,11 +55,16 @@ class TaskScheduler:
                     )
 
         # Robot eligibility constraints: duration(robot, task) <= duration(slot)
-        constraints.append(
-            RobotEligibilityConstraint(self.slots, self.robotsAbilities)
-        )
+        for task in self.tasks:
+            constraints.append(
+                RobotEligibilityConstraint(task, self.slots, self.robotsAbilities)
+            )
 
-        # Initiate BinaryConstraint objects
+        return constraints
+
+    def _buildBinaryConstraints(self):
+        constraints: list[Constraint] = []
+
         for binaryConstraintType, scope in self.rawBinaryConstraints.items():
             if binaryConstraintType == BEFORE:  # Precendence: Before
                 for task1, task2 in scope:
@@ -80,13 +85,18 @@ class TaskScheduler:
         # No two robots on more than two tasks on the same time slot
         constraints.extend(
             BinaryConstraint(task1, task2, noConflict, NO_CONFLICT)
-            for task1 in self.tasks
-            for task2 in self.tasks
-            if task1 != task2
+            for task1, task2 in combinations(self.tasks, 2)
         )
 
         return constraints
 
+    def _buildConstraints(self) -> set[Constraint]:
+        constraints : list[Constraint] = list(
+            dict.fromkeys(self._buildUnaryConstraints() +
+                          self._buildBinaryConstraints())
+        )        
+
+        return constraints
 
     def _buildInitialDomain(self) -> dict[Variable, list[DomainValue]]:
             domains = {}
