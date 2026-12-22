@@ -66,51 +66,31 @@ class RobotSpecificConstraint(UnaryConstraint):
         return f"Unary constraint (robot specific): Task {self.task} : Robots {self.allowedRobots}"
 
 
-# class RobotEligibilityConstraint(UnaryConstraint):
-#     def __init__(self,
-#                  task,
-#                  timeSlots : dict[SlotNumber, float],
-#                  robotsAbilities : dict[tuple[RobotNumber, TaskName], float]):       
-#         super().__init__(task)
-#         self.timeSlots = timeSlots
-#         self.robotsAbilities : dict[robotNumber, float] = {}
-#         for (robotNumber, taskName), roundTripTime in robotsAbilities.items():
-#             if taskName == self.task:
-#                 self.robotsAbilities[robotNumber] = roundTripTime
-
-#     def isSatisfied(self, assignment : Assignment) -> bool:
-#         if self.task not in assignment.keys():
-#             return True
-#         assignedRobot, assignedSlot = assignment[self.task]
-#         roundTripTime = self.robotsAbilities.get(assignedRobot)
-
-#         if roundTripTime is None:   # Robot is not eligible for performing the task
-#             return False
-        
-#         return roundTripTime <= self.timeSlots[assignedSlot]
-
-# Robot eligibility constraint
-class RobotEligibilityConstraint(Constraint):
+class RobotEligibilityConstraint(UnaryConstraint):
     def __init__(self,
-                 timeSlots : dict[SlotNumber, SlotDuration],
+                 task: str,
+                 timeSlots : dict[SlotNumber, float],
                  robotsAbilities : dict[tuple[RobotNumber, TaskName], float]):       
+        super().__init__(task)
         self.timeSlots = timeSlots
-        self.robotsAbilities = robotsAbilities
+        self.robotsAbilities : dict[RobotNumber, float] = {
+            robotNumber: roundTripTime
+            for (robotNumber, taskName), roundTripTime in robotsAbilities.items()
+            if taskName == self.task
+        }
 
     def isSatisfied(self, assignment : Assignment) -> bool:
-        for taskHasBeenAssigned in assignment.keys():
-            assignedRobot, assignedSlot = assignment[taskHasBeenAssigned]
-            roundTripTime = self.robotsAbilities.get((assignedRobot, taskHasBeenAssigned), math.inf)
-
-            if roundTripTime == math.inf:   # Robot is not eligible for performing the task
-                return False
+        """ Verify if an assignment is satisfied this constraint """
+        if self.task not in assignment.keys():  # if the scope is not the task
+            return True
         
-            if roundTripTime > self.timeSlots[assignedSlot]:
-                return False
-        return True
+        assignedRobot, assignedSlot = assignment[self.task]
+        roundTripTime = self.robotsAbilities.get(assignedRobot, math.inf)
+        
+        return roundTripTime <= self.timeSlots[assignedSlot]
 
     def __repr__(self):
-            return f"Unary Constraint: RobotEligibility"
+        return f"Unary Constraint (robot eligibility) on Task {self.task}"
 
 
 # Binary constraints
