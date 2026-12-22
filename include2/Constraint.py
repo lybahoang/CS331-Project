@@ -158,42 +158,42 @@ def noConflict(assignedTask1 : DomainValue, assignedTask2 : DomainValue):
 
 
 
+def main():
+    # Task A must be done in Slot 1 or Slot 2
+    slotSpecificA = SlotSpecificConstraint('A', [1, 2])
+    assignment : Assignment = {"A" : (3, 1)}
+    print(f"Is (R3, S1) satisfied? {slotSpecificA.isSatisfied(assignment)}")
+    print(slotSpecificA)
 
-# Task A must be done in Slot 1 or Slot 2
-# slotSpecificA = SlotSpecificConstraint('A', [1, 2])
-# assignment : Assignment = {"A" : (3, 1)}
-# print(f"Is (R3, S1) satisfied? {slotSpecificA.isSatisfied(assignment)}")
-# print(slotSpecificA)
+    # Task B must be done by Robot 3 or Robot 2
+    assignment["B"] = (1, 1)
+    robotSpecificB = RobotSpecificConstraint('B', [2, 3])
+    print(f"Is (R1, S1) satisfied? {robotSpecificB.isSatisfied(assignment)}")
+    print(robotSpecificB)
 
-# # Task B must be done by Robot 3 or Robot 2
-# assignment["B"] = (1, 1)
-# robotSpecificB = RobotSpecificConstraint('B', [2, 3])
-# print(f"Is (R1, S1) satisfied? {robotSpecificB.isSatisfied(assignment)}")
-# print(robotSpecificB)
+    # Task A must be completed before Task B
+    A_before_B = BinaryConstraint("A", "B", completedBefore, COMPLETED_BEFORE)
+    print(A_before_B)
+    print(f"A: (R3, S1), B: (R1, S1). Satisfied? {A_before_B.isSatisfied(assignment)}")
 
-# # Task A must be completed before Task B
-# A_before_B = BinaryConstraint("A", "B", completedBefore, COMPLETED_BEFORE)
-# print(A_before_B)
-# print(f"A: (R3, S1), B: (R1, S1). Satisfied? {A_before_B.isSatisfied(assignment)}")
+    A_same_B = BinaryConstraint("A", "B", completedSame, COMPLETED_SAME)
+    print(A_same_B)
+    print(f"A: (R3, S1), B: (R1, S1). Satisfied? {A_same_B.isSatisfied(assignment)}")
 
-# A_same_B = BinaryConstraint("A", "B", completedSame, COMPLETED_SAME)
-# print(A_same_B)
-# print(f"A: (R3, S1), B: (R1, S1). Satisfied? {A_same_B.isSatisfied(assignment)}")
+    A_before_or_same_B = BinaryConstraint("A", "B", completedBeforeOrSame, COMPLETED_BEFORE_OR_SAME)
+    print(A_before_or_same_B)
+    print(f"A: (R3, S1), B: (R1, S1). Satisfied? {A_before_or_same_B.isSatisfied(assignment)}")
 
-# A_before_or_same_B = BinaryConstraint("A", "B", completedBeforeOrSame, COMPLETED_BEFORE_OR_SAME)
-# print(A_before_or_same_B)
-# print(f"A: (R3, S1), B: (R1, S1). Satisfied? {A_before_or_same_B.isSatisfied(assignment)}")
+    constraint : list[Constraint] = [
+        slotSpecificA,
+        robotSpecificB,
+        A_before_B,
+        A_same_B,
+        A_before_or_same_B
+    ]
 
-# constraint : list[Constraint] = [
-#     slotSpecificA,
-#     robotSpecificB,
-#     A_before_B,
-#     A_same_B,
-#     A_before_or_same_B
-# ]
+    for c in constraint:
+        print(c)
 
-# for c in constraint:
-#     print(c)
-
-# def createSlotSpecificConstraints(input : dict[TaskName, list[SlotNumber]]):
-#     for task
+if __name__ == '__main__':
+    main()
