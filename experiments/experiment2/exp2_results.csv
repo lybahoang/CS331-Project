@@ -1,61 +1,61 @@
 Test case,Method,Status,Calls,Backtracks,Runtime (ms),SNC
-TC1 5x5 Feasible,Backtracking,Feasible,5,3,0.0357,108
-TC1 5x5 Feasible,Backtracking + MRV,Feasible,5,3,0.3725,108
-TC1 5x5 Feasible,Backtracking + MRV + FC,Feasible,5,0,0.2405,108
-TC2 5x5 Infeasible,Backtracking,Infeasible,3,2,0.0130,0
-TC2 5x5 Infeasible,Backtracking + MRV,Infeasible,1,0,0.0277,0
-TC2 5x5 Infeasible,Backtracking + MRV + FC,Infeasible,1,0,0.0318,0
-TC3 20x20 Feasible,Backtracking,Feasible,21,124,1.5845,280800
-TC3 20x20 Feasible,Backtracking + MRV,Feasible,7,10,2.6161,280800
-TC3 20x20 Feasible,Backtracking + MRV + FC,Feasible,7,0,0.7393,280800
-TC4 20x20 Infeasible,Backtracking,Infeasible,9,64,0.3178,124800
-TC4 20x20 Infeasible,Backtracking + MRV,Infeasible,9,64,2.6716,124800
-TC4 20x20 Infeasible,Backtracking + MRV + FC,Infeasible,3,8,0.7357,124800
-TC5 40x40 Feasible,Backtracking,Feasible,23,132,2.3017,437133312
-TC5 40x40 Feasible,Backtracking + MRV,Feasible,17,139,15.8889,437133312
-TC5 40x40 Feasible,Backtracking + MRV + FC,Feasible,10,8,1.7856,437133312
-TC6 40x40 Infeasible,Backtracking,Infeasible,144,2103,26.9768,78059520
-TC6 40x40 Infeasible,Backtracking + MRV,Infeasible,52,791,62.6137,78059520
-TC6 40x40 Infeasible,Backtracking + MRV + FC,Infeasible,15,51,3.9002,78059520
-TC7 10x10 Feasible,Backtracking,Feasible,6,2,0.0643,540
-TC7 10x10 Feasible,Backtracking + MRV,Feasible,7,7,0.6796,540
-TC7 10x10 Feasible,Backtracking + MRV + FC,Feasible,6,1,0.2815,540
-TC8 10x10 Infeasible,Backtracking,Infeasible,37,111,0.9435,360
-TC8 10x10 Infeasible,Backtracking + MRV,Infeasible,3,10,0.3926,360
-TC8 10x10 Infeasible,Backtracking + MRV + FC,Infeasible,1,2,0.0748,360
-TC9 30x30 Feasible,Backtracking,Feasible,23,75,0.9153,100352
-TC9 30x30 Feasible,Backtracking + MRV,Feasible,9,11,3.4204,100352
-TC9 30x30 Feasible,Backtracking + MRV + FC,Feasible,8,1,0.6337,100352
-TC10 30x30 Infeasible,Backtracking,Infeasible,2,4,0.0231,6048
-TC10 30x30 Infeasible,Backtracking + MRV,Infeasible,2,4,0.6701,6048
-TC10 30x30 Infeasible,Backtracking + MRV + FC,Infeasible,1,1,0.2232,6048
-TC11 50x50 Feasible,Backtracking,Feasible,445,3894,34.5794,77090045760
-TC11 50x50 Feasible,Backtracking + MRV,Feasible,630,16245,666.3048,77090045760
-TC11 50x50 Feasible,Backtracking + MRV + FC,Feasible,115,619,53.0004,77090045760
-TC12 50x50 Infeasible,Backtracking,Infeasible,1871,33621,230.5776,12388376000
-TC12 50x50 Infeasible,Backtracking + MRV,Infeasible,1039,21794,947.0949,12388376000
-TC12 50x50 Infeasible,Backtracking + MRV + FC,Infeasible,172,1038,93.9099,12388376000
-TC13 15x15 Feasible,Backtracking,Feasible,152,620,4.6001,19440
-TC13 15x15 Feasible,Backtracking + MRV,Feasible,12,32,3.6020,19440
-TC13 15x15 Feasible,Backtracking + MRV + FC,Feasible,8,5,0.5890,19440
-TC14 15x15 Infeasible,Backtracking,Infeasible,175,1226,7.8258,1536
-TC14 15x15 Infeasible,Backtracking + MRV,Infeasible,10,54,1.9756,1536
-TC14 15x15 Infeasible,Backtracking + MRV + FC,Infeasible,7,9,0.5176,1536
-TC15 25x25 Feasible,Backtracking,Feasible,129,866,5.5770,1587600
-TC15 25x25 Feasible,Backtracking + MRV,Feasible,16,77,5.9954,1587600
-TC15 25x25 Feasible,Backtracking + MRV + FC,Feasible,11,8,1.0371,1587600
-TC16 25x25 Infeasible,Backtracking,Infeasible,17848,188626,1055.3260,9988160
-TC16 25x25 Infeasible,Backtracking + MRV,Infeasible,373,4778,351.5722,9988160
-TC16 25x25 Infeasible,Backtracking + MRV + FC,Infeasible,145,372,22.8887,9988160
-TC17 35x35 Feasible,Backtracking,Feasible,20,207,1.3224,1495660544
-TC17 35x35 Feasible,Backtracking + MRV,Feasible,9,35,9.3292,1495660544
-TC17 35x35 Feasible,Backtracking + MRV + FC,Feasible,9,0,1.0996,1495660544
-TC18 35x35 Infeasible,Backtracking,Infeasible,14883,214646,1565.8128,208896000
-TC18 35x35 Infeasible,Backtracking + MRV,Infeasible,1254,17598,1175.8074,208896000
-TC18 35x35 Infeasible,Backtracking + MRV + FC,Infeasible,677,1253,128.4199,208896000
-TC19 45x45 Feasible,Backtracking,Feasible,11,21,0.5289,277718868000
-TC19 45x45 Feasible,Backtracking + MRV,Feasible,12,48,38.8748,277718868000
-TC19 45x45 Feasible,Backtracking + MRV + FC,Feasible,11,1,3.2483,277718868000
-TC20 45x45 Infeasible,Backtracking,Infeasible,3442,43262,433.9352,5094048960
-TC20 45x45 Infeasible,Backtracking + MRV,Infeasible,4139,74673,4055.6920,5094048960
-TC20 45x45 Infeasible,Backtracking + MRV + FC,Infeasible,769,4138,437.3239,5094048960
+TC1 5x5 Feasible,Backtracking,Feasible,5,3,0.0793,108
+TC1 5x5 Feasible,Backtracking + MRV,Feasible,5,3,0.3816,108
+TC1 5x5 Feasible,Backtracking + MRV + FC,Feasible,5,0,0.1301,108
+TC2 5x5 Infeasible,Backtracking,Infeasible,3,2,0.0118,0
+TC2 5x5 Infeasible,Backtracking + MRV,Infeasible,1,0,0.0122,0
+TC2 5x5 Infeasible,Backtracking + MRV + FC,Infeasible,1,0,0.0108,0
+TC3 20x20 Feasible,Backtracking,Feasible,21,124,1.1646,280800
+TC3 20x20 Feasible,Backtracking + MRV,Feasible,7,10,2.3175,280800
+TC3 20x20 Feasible,Backtracking + MRV + FC,Feasible,7,0,0.4981,280800
+TC4 20x20 Infeasible,Backtracking,Infeasible,9,64,0.3697,124800
+TC4 20x20 Infeasible,Backtracking + MRV,Infeasible,9,64,8.7148,124800
+TC4 20x20 Infeasible,Backtracking + MRV + FC,Infeasible,3,8,4.9618,124800
+TC5 40x40 Feasible,Backtracking,Feasible,23,132,21.1083,437133312
+TC5 40x40 Feasible,Backtracking + MRV,Feasible,17,139,28.3934,437133312
+TC5 40x40 Feasible,Backtracking + MRV + FC,Feasible,10,8,1.9869,437133312
+TC6 40x40 Infeasible,Backtracking,Infeasible,144,2103,33.3780,78059520
+TC6 40x40 Infeasible,Backtracking + MRV,Infeasible,52,791,31.3876,78059520
+TC6 40x40 Infeasible,Backtracking + MRV + FC,Infeasible,15,51,7.2210,78059520
+TC7 10x10 Feasible,Backtracking,Feasible,6,2,0.1278,540
+TC7 10x10 Feasible,Backtracking + MRV,Feasible,7,7,1.5503,540
+TC7 10x10 Feasible,Backtracking + MRV + FC,Feasible,6,1,0.5103,540
+TC8 10x10 Infeasible,Backtracking,Infeasible,37,111,1.6398,360
+TC8 10x10 Infeasible,Backtracking + MRV,Infeasible,3,10,0.7873,360
+TC8 10x10 Infeasible,Backtracking + MRV + FC,Infeasible,1,2,0.1596,360
+TC9 30x30 Feasible,Backtracking,Feasible,23,75,1.1704,100352
+TC9 30x30 Feasible,Backtracking + MRV,Feasible,9,11,4.1430,100352
+TC9 30x30 Feasible,Backtracking + MRV + FC,Feasible,8,1,1.4288,100352
+TC10 30x30 Infeasible,Backtracking,Infeasible,2,4,0.0304,6048
+TC10 30x30 Infeasible,Backtracking + MRV,Infeasible,2,4,0.7875,6048
+TC10 30x30 Infeasible,Backtracking + MRV + FC,Infeasible,1,1,0.1263,6048
+TC11 50x50 Feasible,Backtracking,Feasible,445,3894,42.0629,77090045760
+TC11 50x50 Feasible,Backtracking + MRV,Feasible,630,16245,1196.1150,77090045760
+TC11 50x50 Feasible,Backtracking + MRV + FC,Feasible,115,619,53.6620,77090045760
+TC12 50x50 Infeasible,Backtracking,Infeasible,1871,33621,342.4289,12388376000
+TC12 50x50 Infeasible,Backtracking + MRV,Infeasible,1039,21794,993.1960,12388376000
+TC12 50x50 Infeasible,Backtracking + MRV + FC,Infeasible,172,1038,83.1700,12388376000
+TC13 15x15 Feasible,Backtracking,Feasible,152,620,6.9492,19440
+TC13 15x15 Feasible,Backtracking + MRV,Feasible,12,32,3.2336,19440
+TC13 15x15 Feasible,Backtracking + MRV + FC,Feasible,8,5,0.5174,19440
+TC14 15x15 Infeasible,Backtracking,Infeasible,175,1226,11.3048,1536
+TC14 15x15 Infeasible,Backtracking + MRV,Infeasible,10,54,4.3426,1536
+TC14 15x15 Infeasible,Backtracking + MRV + FC,Infeasible,7,9,0.5761,1536
+TC15 25x25 Feasible,Backtracking,Feasible,129,866,8.3295,1587600
+TC15 25x25 Feasible,Backtracking + MRV,Feasible,16,77,7.1068,1587600
+TC15 25x25 Feasible,Backtracking + MRV + FC,Feasible,11,8,1.1540,1587600
+TC16 25x25 Infeasible,Backtracking,Infeasible,17848,188626,1387.7886,9988160
+TC16 25x25 Infeasible,Backtracking + MRV,Infeasible,373,4778,155.2010,9988160
+TC16 25x25 Infeasible,Backtracking + MRV + FC,Infeasible,145,372,17.8592,9988160
+TC17 35x35 Feasible,Backtracking,Feasible,20,207,1.5950,1495660544
+TC17 35x35 Feasible,Backtracking + MRV,Feasible,9,35,8.2767,1495660544
+TC17 35x35 Feasible,Backtracking + MRV + FC,Feasible,9,0,0.7776,1495660544
+TC18 35x35 Infeasible,Backtracking,Infeasible,14883,214646,1747.5126,208896000
+TC18 35x35 Infeasible,Backtracking + MRV,Infeasible,1254,17598,903.7542,208896000
+TC18 35x35 Infeasible,Backtracking + MRV + FC,Infeasible,677,1253,95.2660,208896000
+TC19 45x45 Feasible,Backtracking,Feasible,11,21,0.4891,277718868000
+TC19 45x45 Feasible,Backtracking + MRV,Feasible,12,48,22.4460,277718868000
+TC19 45x45 Feasible,Backtracking + MRV + FC,Feasible,11,1,1.5339,277718868000
+TC20 45x45 Infeasible,Backtracking,Infeasible,3442,43262,530.2277,5094048960
+TC20 45x45 Infeasible,Backtracking + MRV,Infeasible,4139,74673,3373.0962,5094048960
+TC20 45x45 Infeasible,Backtracking + MRV + FC,Infeasible,769,4138,357.4894,5094048960
