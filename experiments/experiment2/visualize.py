@@ -5,14 +5,15 @@ Trục x = SNC (kích thước không gian tìm kiếm sau node consistency).
 Mỗi đường = 1 phương pháp: Backtracking, Backtracking + MRV, Backtracking + MRV + FC.
 Mỗi chỉ số (Runtime, Calls, Backtracks) có 2 biểu đồ: Feasible và Infeasible.
 
-Định dạng CSV cần có các cột:
-    Method, Status, SNC, Calls, Backtracks, Runtime (ms)
-(Status = Feasible / Infeasible, không phân biệt hoa thường.)
+File Excel đầu vào (exp2_summary.xlsx) cần có 2 trang tính "Feasible" và
+"Infeasible", mỗi trang gồm các cột:
+    Method, SNC, Calls, Backtracks, Runtime (ms)
+Cần: pip install pandas openpyxl matplotlib
 
 Cách dùng:
-    python plot_exp2.py                       # đọc exp2_results.csv cạnh file này
-    python plot_exp2.py my_results.csv --out exp2_charts --dpi 200
-    python plot_exp2.py exp2_results.csv --linear     # tắt trục symlog
+    python visualize.py                       # đọc exp2_summary.xlsx cạnh file này
+    python visualize.py my_summary.xlsx --out exp2_charts --dpi 200
+    python visualize.py exp2_summary.xlsx --linear     # tắt trục symlog
 
 Kết quả trong <out>/ :
     exp2_all_metrics_feasible.png, exp2_all_metrics_infeasible.png   (tổng hợp 3 chỉ số: 2 biểu đồ trên, 1 biểu đồ dưới)
@@ -34,7 +35,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 
-REQUIRED = {"Method", "Status", "SNC", "Calls", "Backtracks", "Runtime (ms)"}
+REQUIRED = {"Method", "SNC", "Calls", "Backtracks", "Runtime (ms)"}
 
 # (cột, nhãn trục y, tên file, ngưỡng tuyến tính symlog của trục y)
 METRICS = [
@@ -55,17 +56,24 @@ STYLES = {
 
 
 def load(path: Path) -> pd.DataFrame:
-    df = pd.read_csv(path)
-    df.columns = [c.strip() for c in df.columns]
-    missing = REQUIRED - set(df.columns)
-    if missing:
-        raise SystemExit(f"{path.name}: thiếu cột {sorted(missing)}")
-    df["Method"] = df["Method"].astype(str).str.strip()
-    df["Status"] = df["Status"].astype(str).str.strip().str.lower()
-    other = set(df["Status"]) - {"feasible", "infeasible"}
-    if other:
-        print(f"[!] Bỏ qua các dòng có Status khác Feasible/Infeasible: {sorted(other)}")
-    return df
+    """Đọc 2 trang tính Feasible / Infeasible và gộp lại, thêm cột Status."""
+    sheets = pd.read_excel(path, sheet_name=None)
+    frames = []
+    for name in ("Feasible", "Infeasible"):
+        if name not in sheets:
+            print(f"[!] {path.name} không có trang tính {name}")
+            continue
+        df = sheets[name]
+        df.columns = [str(c).strip() for c in df.columns]
+        missing = REQUIRED - set(df.columns)
+        if missing:
+            raise SystemExit(f"{path.name} [{name}]: thiếu cột {sorted(missing)}")
+        df["Method"] = df["Method"].astype(str).str.strip()
+        df["Status"] = name.lower()
+        frames.append(df)
+    if not frames:
+        raise SystemExit(f"{path.name}: không có trang tính Feasible hay Infeasible")
+    return pd.concat(frames, ignore_index=True)
 
 
 def draw(ax, case_df, col, ylabel, ylinthresh, title, linear):
@@ -89,8 +97,8 @@ def draw(ax, case_df, col, ylabel, ylinthresh, title, linear):
         ax.spines[s].set_visible(False)
 
 
-def plot_exp2(csv_path: Path, out: Path, linear: bool, dpi: int):
-    df = load(csv_path)
+def plot_exp2(xlsx_path: Path, out: Path, linear: bool, dpi: int):
+    df = load(xlsx_path)
     out.mkdir(parents=True, exist_ok=True)
     cases = {"Feasible": df[df["Status"] == "feasible"],
              "Infeasible": df[df["Status"] == "infeasible"]}
@@ -98,7 +106,7 @@ def plot_exp2(csv_path: Path, out: Path, linear: bool, dpi: int):
 
     for case_name, case_df in cases.items():
         if case_df.empty:
-            print(f"[!] Không có dòng {case_name.lower()} trong {csv_path.name}")
+            print(f"[!] Không có dòng {case_name.lower()} trong {xlsx_path.name}")
             continue
         tag = case_name.lower()
 
@@ -155,12 +163,12 @@ def plot_exp2(csv_path: Path, out: Path, linear: bool, dpi: int):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("csv", nargs="?", default=str(ROOT / "exp2_results.csv"))
+    ap.add_argument("xlsx", nargs="?", default=str(ROOT / "processed_exp2_results.xlsx"))
     ap.add_argument("--out", default=str(ROOT / "exp2_charts"))
     ap.add_argument("--linear", action="store_true", help="dùng trục tuyến tính")
     ap.add_argument("--dpi", type=int, default=300)
     args = ap.parse_args()
-    plot_exp2(Path(args.csv), Path(args.out), args.linear, args.dpi)
+    plot_exp2(Path(args.xlsx), Path(args.out), args.linear, args.dpi)
 
 
 if __name__ == "__main__":
