@@ -933,7 +933,7 @@ class Module2UI(Module1UI):
         self.result_stats.set(
             f"Backtracks: {result.numBacktracks}    "
             f"Recursive calls: {result.numRecursiveCalls}    "
-            f"Runtime: {result.runtime:.4f} s")
+            f"Runtime: {result.runtime:.4f} ms")
 
         if not placed:
             ttk.Label(self.result_grid,
