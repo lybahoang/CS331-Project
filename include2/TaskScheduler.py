@@ -17,6 +17,7 @@ ROBOT_SPECIFIC = "robot_specific"
 BEFORE = "before"
 SAME = "same"
 BEFORE_OR_SAME = "before_or_same"
+DIFFERENT = "different"
 
 class TaskScheduler:
     def __init__(self,
@@ -80,6 +81,11 @@ class TaskScheduler:
                 for task1, task2 in scope:
                     constraints.append(
                         BinaryConstraint(task1, task2, completedSame, COMPLETED_SAME)
+                    )
+            elif binaryConstraintType == DIFFERENT:
+                for task1, task2 in scope:
+                    constraints.append(
+                        BinaryConstraint(task1, task2, different, COMPLETED_DIFFERENT)
                     )
 
         # No two robots on more than two tasks on the same time slot

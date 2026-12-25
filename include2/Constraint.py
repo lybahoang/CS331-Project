@@ -9,6 +9,7 @@ import math
 COMPLETED_BEFORE = "completed before"
 COMPLETED_SAME = "completed same time as"
 COMPLETED_BEFORE_OR_SAME = "completed before or same time as"
+COMPLETED_DIFFERENT = "completed at a different slot as"
 NO_CONFLICT = "no conflict"
 
 # An abstract base class for contraint
@@ -134,6 +135,10 @@ def noConflict(assignedTask1 : DomainValue, assignedTask2 : DomainValue):
     assignedRobot2, assignedSlot2 = assignedTask2
     return (assignedRobot1 != assignedRobot2) or (assignedSlot1 != assignedSlot2)
 
+def different(assignedTask1 : DomainValue, assignedTask2 : DomainValue):
+    _, assignedSlot1 = assignedTask1
+    _, assignedSlot2 = assignedTask2
+    return assignedSlot1 != assignedSlot2
 
 
 

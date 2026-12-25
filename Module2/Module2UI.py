@@ -56,6 +56,7 @@ ROBOT_SPECIFIC = "robot_specific"
 BEFORE = "before"
 SAME = "same"
 BEFORE_OR_SAME = "before_or_same"
+DIFFERENT = "different"
 SCHEDULING_ALGORITHMS = ("Backtracking",
                          "Backtracking + MRV",
                          "Backtracking + MRV + FC")
@@ -65,7 +66,7 @@ VIEW_W, VIEW_H = 520, 340  # visible map area in pixels; bigger maps scroll
 SCROLL_H = 130             # fixed height (pixels) of the Time slots / Task
                            # list areas; longer lists scroll inside it
 
-_OP_RE = re.compile(r"(<=|=<|==|=|<)")      # longest operators first
+_OP_RE = re.compile(r"(<=|=<|==|=|<|!=)")      # longest operators first
 _STATEMENT_SEP = re.compile(r"[,;\n]+")
 _OP_ALIASES = {"=<": "<=", "==": "="}
 
@@ -80,10 +81,11 @@ def parse_precedence(text, task_names):
         A < B     slot(A) <  slot(B)   (A strictly before B)
         A <= B    slot(A) <= slot(B)   (A before B, or in the same slot)
         A = B     slot(A) == slot(B)   (same slot)
+        A != B    slot(A) != slot(B)   (different slot)
 
     Statements are separated by commas, semicolons or new lines, and may be
     chained:  "A < B <= C, D = E"  ->  (A<B), (B<=C), (D=E).
-    Returns a list of (left, op, right) tuples, op in {"<", "<=", "="}.
+    Returns a list of (left, op, right) tuples, op in {"<", "<=", "=", "!="}.
     Raises ValueError with a readable message on bad input.
     """
     names = {n.upper(): n for n in task_names}
@@ -95,7 +97,7 @@ def parse_precedence(text, task_names):
         parts = [p.strip() for p in _OP_RE.split(stmt)]
         operands, ops = parts[0::2], parts[1::2]
         if not ops:
-            raise ValueError(f"'{stmt}': missing operator. Use <, <= or =  "
+            raise ValueError(f"'{stmt}': missing operator. Use <, <=, = or !=  "
                              f"(e.g. A < B).")
         for operand in operands:
             if not operand:
@@ -155,6 +157,7 @@ def build_schedule_data(task_slots, task_robots, constraints):
         BEFORE: [(a, b) for a, op, b in constraints if op == "<"],
         SAME: [(a, b) for a, op, b in constraints if op == "="],
         BEFORE_OR_SAME: [(a, b) for a, op, b in constraints if op == "<="],
+        DIFFERENT: [(a, b) for a, op, b in constraints if op == "!="],
     }
     return unary_constraints, precedence_constraints
 
@@ -608,7 +611,7 @@ class Module2UI(Module1UI):
         self.prec_hint.set(
             "Tasks: " + (", ".join(letters) if letters else "none")
             + "\n<  strictly earlier slot    <=  same or earlier slot"
-            "    =  same slot"
+            "    =  same slot    !=  different slot"
             f"\nSeparate with commas or new lines; chains work:  {example}")
         self._on_constraints_edited(mark=False)
 
@@ -809,7 +812,7 @@ class Module2UI(Module1UI):
         t.insert(tk.END, f"\nPRECEDENCE CONSTRAINTS ({len(constraints)})\n",
                  "title")
         meaning = {"<": "strictly before", "<=": "before or same slot as",
-                   "=": "same slot as"}
+                   "=": "same slot as", "!=": "different slot as"}
         for a, op, b in constraints:
             t.insert(tk.END, f"{a} {op} {b}   (Task {a} is {meaning[op]} "
                              f"Task {b})\n")
